@@ -1,195 +1,242 @@
-/* 文档页面样式 */
+/* ============================================================
+   文档页（统一站内外壳 + 紧凑排版）
+   ============================================================ */
+
 .docs-main {
-    padding-top: 80px;
-    padding-bottom: 60px;
+    padding: 24px 0 48px;
 }
 
 .docs-layout {
     display: grid;
-    grid-template-columns: 250px 1fr;
-    gap: 40px;
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 20px;
     align-items: start;
 }
 
 /* 侧边栏 */
 .docs-sidebar {
     position: sticky;
-    top: 100px;
-    max-height: calc(100vh - 140px);
+    top: 76px;
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-card);
 }
 
 .docs-nav h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    color: var(--text-primary);
+    margin-bottom: 8px;
+    padding: 0 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
 }
 
 .docs-nav ul {
     list-style: none;
-    padding-left: 0;
 }
 
 .docs-nav li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 1px;
 }
 
 .docs-nav a {
     display: block;
-    padding: 0.5rem 0.75rem;
-    color: var(--text-secondary);
-    border-radius: 6px;
-    transition: all 0.2s;
+    padding: 6px 8px;
+    border-radius: var(--r-sm);
+    color: var(--ink-2);
+    font-size: 12.5px;
+    line-height: 1.5;
+    transition: background .15s ease, color .15s ease;
 }
 
 .docs-nav a:hover {
-    background-color: var(--bg-secondary);
-    color: var(--primary-color);
+    background: var(--surface-soft);
+    color: var(--ink);
 }
 
 .docs-nav a.active {
-    background-color: var(--primary-color);
-    color: white;
+    background: var(--brand-soft);
+    color: var(--brand-ink);
+    font-weight: 600;
 }
 
-/* 文档内容 */
+/* 内容面板 */
 .docs-content {
-    padding: 2rem 0;
+    min-width: 0;
+    max-width: 980px;
+    padding: 30px 34px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-card);
 }
 
-.docs-content h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 2rem;
-    color: var(--text-primary);
+.docs-content > h1 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 780;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: var(--ink);
 }
 
+.docs-content > h1 + p {
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-2);
+}
+
+/* 章节 */
 .doc-section {
-    margin-bottom: 4rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
 }
 
 .doc-section:last-child {
-    border-bottom: none;
     margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
 }
 
 .doc-section h2 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: var(--text-primary);
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--primary-color);
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 3px solid var(--brand);
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: var(--ink);
 }
 
 .doc-section h3 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    color: var(--text-primary);
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .doc-section h4 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    margin-top: 1.5rem;
-    margin-bottom: 0.75rem;
-    color: var(--text-primary);
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .doc-section p {
-    margin-bottom: 1rem;
-    line-height: 1.8;
-    color: var(--text-secondary);
+    margin-bottom: 9px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-2);
 }
 
 .doc-section code {
-    background-color: var(--bg-secondary);
-    padding: 0.2rem 0.4rem;
-    border-radius: 4px;
-    font-family: 'Courier New', Courier, monospace;
-    font-size: 0.9em;
-    color: var(--primary-color);
+    padding: 1px 5px;
+    border-radius: var(--r-xs);
+    background: var(--brand-soft);
+    font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 11.5px;
+    color: var(--brand-ink);
 }
 
 .doc-section ul,
 .doc-section ol {
-    margin-bottom: 1.5rem;
-    padding-left: 1.5rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
+    margin-bottom: 12px;
+    padding-left: 20px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--ink-2);
 }
 
 .doc-section li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 4px;
 }
 
 .doc-section strong {
-    color: var(--text-primary);
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .doc-section a {
-    color: var(--primary-color);
+    color: var(--brand);
 }
 
 .doc-section a:hover {
-    color: var(--primary-dark);
+    color: var(--brand-ink);
     text-decoration: underline;
 }
 
-/* 表格样式 */
+/* 表格 */
 .doc-section table {
     width: 100%;
+    margin: 12px 0;
     border-collapse: collapse;
-    margin: 1.5rem 0;
-    font-size: 0.9rem;
+    font-size: 12.5px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+    overflow: hidden;
 }
 
 .doc-section thead {
-    background-color: var(--bg-secondary);
+    background: var(--surface-soft);
 }
 
 .doc-section th,
 .doc-section td {
-    padding: 0.75rem 1rem;
+    padding: 7px 10px;
     text-align: left;
-    border: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--line);
 }
 
 .doc-section th {
-    font-weight: 600;
-    color: var(--text-primary);
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.doc-section tbody tr:last-child td {
+    border-bottom: 0;
 }
 
 .doc-section tbody tr:hover {
-    background-color: var(--bg-secondary);
+    background: var(--surface-soft);
 }
 
-/* 代码块样式 */
+/* 代码块 */
 .doc-section pre {
-    background-color: #1e1e1e;
-    color: #d4d4d4;
-    padding: 1rem;
-    border-radius: 8px;
+    margin: 10px 0 12px;
+    padding: 14px 16px;
+    border-radius: var(--r-sm);
+    background: #0f172a;
+    color: #d7e0ef;
     overflow-x: auto;
-    margin: 1rem 0;
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.65;
 }
 
 .doc-section pre code {
-    background-color: transparent;
-    color: inherit;
     padding: 0;
+    background: transparent;
+    color: inherit;
     font-family: 'Fira Code', 'Courier New', Courier, monospace;
+    font-size: 12px;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
+/* 文档页底部 */
+.docs-main + .footer {
+    margin-top: 8px;
+}
+
+/* 响应式 */
+@media (max-width: 980px) {
     .docs-layout {
         grid-template-columns: 1fr;
     }
@@ -197,14 +244,26 @@
     .docs-sidebar {
         position: static;
         max-height: none;
-        margin-bottom: 2rem;
     }
 
+    .docs-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px;
+    }
+
+    .docs-nav a {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 720px) {
     .docs-content {
-        padding: 1rem 0;
+        padding: 20px 18px;
+        border-radius: var(--r-md);
     }
 
-    .docs-content h1 {
-        font-size: 1.75rem;
+    .docs-content > h1 {
+        font-size: 24px;
     }
 }

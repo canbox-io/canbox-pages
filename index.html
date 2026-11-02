@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" data-zh="Canbox - 轻量级应用运行时平台，开发和分享你的应用程序" data-en="Canbox - Lightweight application runtime platform, develop and share your apps" content="Canbox - 轻量级应用运行时平台，开发和分享你的应用程序">
-    <meta name="keywords" data-zh="Canbox, Electron, 应用平台, 开发工具" data-en="Canbox, Electron, App Platform, Development Tools" content="Canbox, Electron, 应用平台, 开发工具">
-    <title data-zh="Canbox - 轻量级应用运行时平台" data-en="Canbox - Lightweight Application Runtime Platform">Canbox - 轻量级应用运行时平台</title>
+    <meta name="description" data-zh="Canbox - 基于 Electron 的应用运行时，安装、隔离、更新一条链路跑完" data-en="Canbox - An Electron-based app runtime for install, isolation and updates" content="Canbox - 基于 Electron 的应用运行时，安装、隔离、更新一条链路跑完">
+    <meta name="keywords" data-zh="Canbox, Electron, 应用运行时, 桌面应用, 应用中心" data-en="Canbox, Electron, App Runtime, Desktop App, App Center" content="Canbox, Electron, 应用运行时, 桌面应用, 应用中心">
+    <title data-zh="Canbox - 桌面应用运行时" data-en="Canbox - Desktop App Runtime">Canbox - 桌面应用运行时</title>
     <link rel="icon" type="image/png" href="./images/logo_128x128.png">
-    <link rel="stylesheet" href="./styles/main.css">
-    <script src="./scripts/site-config.js"></script>
+    <link rel="stylesheet" href="./styles/main.css?v=20261102c">
+    <script src="./scripts/site-config.js?v=20261102d"></script>
 </head>
 <body>
-    <!-- 导航栏 -->
+    <!-- 导航 -->
     <header class="header">
         <nav class="nav container">
             <a href="./index.html" class="logo">
@@ -21,370 +21,491 @@
             <ul class="nav-menu">
                 <li><a href="#features" data-zh="功能特性" data-en="Features">功能特性</a></li>
                 <li><a href="#screenshots" data-zh="界面预览" data-en="Screenshots">界面预览</a></li>
-                <li><a href="#usage" data-zh="使用指南" data-en="Usage">使用指南</a></li>
-                <li><a href="./apps.html" data-zh="APP 中心" data-en="App Center">APP 中心</a></li>
+                <li><a href="./apps.html" data-zh="应用中心" data-en="App Center">应用中心</a></li>
                 <li><a href="#development" data-zh="开发文档" data-en="Docs">开发文档</a></li>
-                <li><a href="#developer" data-zh="开发者工具" data-en="Developer">开发者工具</a></li>
-                <li><a href="#download" data-zh="下载" data-en="Download">下载</a></li>
             </ul>
-            <div class="lang-switch">
-                <a href="#en">EN</a> / <a href="#zh" class="active">中</a>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <a href="#en">EN</a> / <a href="#zh" class="active">中</a>
+                </div>
+                <a href="#download" class="btn btn-primary btn-sm" data-zh="下载 Canbox" data-en="Download">下载 Canbox</a>
             </div>
         </nav>
     </header>
 
-    <!-- 首页横幅 -->
-    <section class="hero">
-        <div class="hero-bg"></div>
-        <div class="container hero-content">
-            <img src="./images/logo_512x512.png" alt="Canbox Logo" class="hero-logo">
-            <h1 class="hero-title">Canbox</h1>
-            <p class="hero-subtitle" data-zh="轻量级应用运行时平台" data-en="Lightweight Application Runtime Platform">轻量级应用运行时平台</p>
-            <p class="hero-description">
-                <span data-zh="基于 Electron 的三层架构应用平台：canbox-core 提供运行时服务，canbox-manager 管理应用，canbox-developer 辅助开发。" data-en="A three-layer Electron-based app platform: canbox-core provides runtime services, canbox-manager manages apps, canbox-developer aids development.">基于 Electron 的三层架构应用平台：canbox-core 提供运行时服务，canbox-manager 管理应用，canbox-developer 辅助开发。</span><br>
-                <span data-zh="支持 Linux、Windows、macOS" data-en="Supports Linux, Windows, macOS">支持 Linux、Windows、macOS</span>
-            </p>
-            <div class="hero-buttons">
-                <a href="#download" class="btn btn-primary" data-zh="立即下载" data-en="Download Now">立即下载</a>
-                <a href="#development" class="btn btn-secondary" data-zh="开始开发" data-en="Start Developing">开始开发</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 特性介绍 -->
-    <section id="features" class="features section">
-        <div class="container">
-            <h2 class="section-title" data-zh="功能特性" data-en="Features">功能特性</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">📦</div>
-                    <h3 class="feature-title" data-zh="应用管理" data-en="App Management">应用管理</h3>
-                    <p class="feature-desc" data-zh="支持 APP 的导入、删除、启动和清理数据，按 appId 物理隔离，干净利落" data-en="Support APP import, delete, launch and clear data, physically isolated by appId, clean and simple">支持 APP 的导入、删除、启动和清理数据，按 appId 物理隔离，干净利落</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🌐</div>
-                    <h3 class="feature-title" data-zh="创建网页应用" data-en="Create Web App">创建网页应用</h3>
-                    <p class="feature-desc" data-zh="将任意网址封装为桌面应用，自动抓取 PWA manifest 预填信息，Chrome UA 伪装，菜单栏可定制，独立 userData 隔离" data-en="Turn any URL into a desktop app with auto PWA manifest scraping, Chrome UA spoofing, customizable menu bar, isolated userData">将任意网址封装为桌面应用，自动抓取 PWA manifest 预填信息，Chrome UA 伪装，菜单栏可定制，独立 userData 隔离</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📚</div>
-                    <h3 class="feature-title" data-zh="仓库管理" data-en="Repository Management">仓库管理</h3>
-                    <p class="feature-desc" data-zh="添加 GitHub 仓库源，浏览和安装社区贡献的应用" data-en="Add GitHub repo sources, browse and install community-contributed apps">添加 GitHub 仓库源，浏览和安装社区贡献的应用</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔌</div>
-                    <h3 class="feature-title" data-zh="核心服务" data-en="Core Services">核心服务</h3>
-                    <p class="feature-desc" data-zh="canbox-core 通过 -r 注入提供 store/db/dialog 等 29 个 IPC 通道，黑盒式数据隔离" data-en="canbox-core provides 29 IPC channels like store/db/dialog via -r injection, with black-box data isolation">canbox-core 通过 <code>-r</code> 注入提供 store/db/dialog 等 29 个 IPC 通道，黑盒式数据隔离</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🛠️</div>
-                    <h3 class="feature-title" data-zh="开发工具" data-en="Developer Tools">开发工具</h3>
-                    <p class="feature-desc" data-zh="canbox-developer 提供 APP 调试启动、打包发布等开发便利" data-en="canbox-developer provides APP debug launch, packaging and publishing convenience">canbox-developer 提供 APP 调试启动、打包发布等开发便利</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon">🔄</div>
-                    <h3 class="feature-title" data-zh="自动更新" data-en="Auto Update">自动更新</h3>
-                    <p class="feature-desc" data-zh="基于 GitHub Releases 的自动更新，启动后自动检查，也支持手动触发" data-en="Auto update based on GitHub Releases, auto-check after startup, also supports manual trigger">基于 GitHub Releases 的自动更新，启动后自动检查，也支持手动触发</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🎨</div>
-                    <h3 class="feature-title" data-zh="个性化配置" data-en="Customization">个性化配置</h3>
-                    <p class="feature-desc" data-zh="可配置语言、字体、日志保留，支持窗口缩放（0.5x ~ 2.0x）" data-en="Configurable language, font, log retention, window zoom (0.5x ~ 2.0x)">可配置语言、字体、日志保留，支持窗口缩放（0.5x ~ 2.0x）</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📁</div>
-                    <h3 class="feature-title" data-zh="文件任务管理" data-en="File Task Management">文件任务管理</h3>
-                    <p class="feature-desc" data-zh="统一导入等文件操作的任务管理与进度跟踪" data-en="Unified task management and progress tracking for file operations like import">统一导入等文件操作的任务管理与进度跟踪</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">💻</div>
-                    <h3 class="feature-title" data-zh="多平台支持" data-en="Multi-platform">多平台支持</h3>
-                    <p class="feature-desc" data-zh="基于 Electron，支持 Linux、Windows、macOS" data-en="Based on Electron, supports Linux, Windows, macOS">基于 Electron，支持 Linux、Windows、macOS</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 截图展示 -->
-    <section id="screenshots" class="screenshots section">
-        <div class="container">
-            <h2 class="section-title" data-zh="界面预览" data-en="Screenshots">界面预览</h2>
-            <p class="screenshots-subtitle" data-zh="一睹 Canbox 丰富的功能界面" data-en="Take a tour of Canbox's rich feature interfaces">一睹 Canbox 丰富的功能界面</p>
-            <div class="carousel" id="screenshot-carousel">
-                <button class="carousel-btn carousel-btn-prev" aria-label="上一页">&#10094;</button>
-                <div class="carousel-viewport">
-                    <div class="carousel-track">
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/MyApps.png" alt="我的 APP" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="我的 APP" data-en="My Apps">我的 APP</h3>
-                                <p data-zh="管理已安装的 APP，支持导入、启动和清理数据" data-en="Manage installed apps, import, launch, and clear data">管理已安装的 APP，支持导入、启动和清理数据</p>
-                            </div>
-                        </div>
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/MyApps-CreateWebApp.png" alt="创建网页应用" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="创建网页应用" data-en="Create Web App">创建网页应用</h3>
-                                <p data-zh="将任意网址封装为桌面应用，自动抓取 PWA manifest 预填名称和图标" data-en="Turn any URL into a desktop app with auto PWA manifest scraping for name and icon">将任意网址封装为桌面应用，自动抓取 PWA manifest 预填名称和图标</p>
-                            </div>
-                        </div>
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/AppRepos.png" alt="APP 仓库" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="APP 仓库" data-en="App Repository">APP 仓库</h3>
-                                <p data-zh="添加仓库源，浏览和安装社区贡献的应用" data-en="Add app sources, browse and install community apps">添加仓库源，浏览和安装社区贡献的应用</p>
-                            </div>
-                        </div>
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/AddAppSource.png" alt="添加 APP 源" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="添加 APP 源" data-en="Add App Source">添加 APP 源</h3>
-                                <p data-zh="添加 GitHub 仓库源获取更多应用" data-en="Add GitHub repos for more apps">添加 GitHub 仓库源获取更多应用</p>
-                            </div>
-                        </div>
-
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/AppDev.png" alt="APP 开发" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="APP 开发" data-en="App Development">APP 开发</h3>
-                                <p data-zh="调试、打包自己的应用并分享给他人" data-en="Debug, package and share your own apps">调试、打包自己的应用并分享给他人</p>
-                            </div>
-                        </div>
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/Settings.png" alt="设置" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="设置" data-en="Settings">设置</h3>
-                                <p data-zh="个性化配置语言、字体、日志保留等" data-en="Customize language, font, log retention, and more">个性化配置语言、字体、日志保留等</p>
-                            </div>
-                        </div>
-                        <div class="screenshot-card">
-                            <div class="screenshot-img-wrapper">
-                                <img src="./images/screenshots/About.png" alt="关于" loading="lazy">
-                                <div class="screenshot-overlay">
-                                    <span class="screenshot-zoom">🔍</span>
-                                </div>
-                            </div>
-                            <div class="screenshot-info">
-                                <h3 data-zh="关于" data-en="About">关于</h3>
-                                <p data-zh="查看版本信息和开源致谢" data-en="Version info and open source credits">查看版本信息和开源致谢</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <button class="carousel-btn carousel-btn-next" aria-label="下一页">&#10095;</button>
-                <div class="carousel-dots" id="screenshot-dots"></div>
-            </div>
-        </div>
-
-        <!-- Lightbox -->
-        <div class="lightbox" id="lightbox">
-            <span class="lightbox-close">&times;</span>
-            <img class="lightbox-img" id="lightbox-img" src="" alt="">
-            <span class="lightbox-caption" id="lightbox-caption"></span>
-        </div>
-    </section>
-
-    <!-- 使用指南 -->
-    <section id="usage" class="usage section">
-        <div class="container">
-            <h2 class="section-title" data-zh="使用指南" data-en="Usage Guide">使用指南</h2>
-            <div class="usage-grid">
-                <div class="usage-card">
-                    <h3 data-zh="我的 APP" data-en="My Apps">我的 APP</h3>
-                    <p data-zh="导入开发者打包好的应用包（ZIP 格式），一键安装使用" data-en="Import packaged apps (ZIP format), install with one click">导入开发者打包好的应用包（ZIP 格式），一键安装使用</p>
-                </div>
-                <div class="usage-card">
-                    <h3 data-zh="创建网页应用" data-en="Create Web App">创建网页应用</h3>
-                    <p data-zh="输入网址自动抓取 PWA 信息，封装为独立桌面应用" data-en="Enter a URL to auto-scrape PWA info and wrap it as a standalone desktop app">输入网址自动抓取 PWA 信息，封装为独立桌面应用</p>
-                </div>
-                <div class="usage-card">
-                    <h3 data-zh="APP 仓库" data-en="App Repository">APP 仓库</h3>
-                    <p data-zh="添加应用源，浏览和安装社区贡献的应用" data-en="Add app sources, browse and install community apps">添加应用源，浏览和安装社区贡献的应用</p>
-                </div>
-                <div class="usage-card">
-                    <h3 data-zh="APP 开发" data-en="App Development">APP 开发</h3>
-                    <p data-zh="开发自己的应用，打包分享给他人使用" data-en="Develop your own apps, package and share with others">开发自己的应用，打包分享给他人使用</p>
-                </div>
-                <div class="usage-card">
-                    <h3 data-zh="APP 中心" data-en="App Center">APP 中心</h3>
-                    <p data-zh="浏览所有基于 Canbox 开发的应用" data-en="Browse all apps developed based on Canbox">浏览所有基于 Canbox 开发的应用</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 开发文档 -->
-    <section id="development" class="development section">
-        <div class="container">
-            <h2 class="section-title" data-zh="开发文档" data-en="Development Docs">开发文档</h2>
-            <div class="docs-grid">
-                <a href="./canbox-dev.html" class="doc-card">
-                    <div class="doc-icon">📖</div>
-                    <h3 data-zh="Canbox 开发文档" data-en="Canbox Development Docs">Canbox 开发文档</h3>
-                    <p data-zh="了解 Canbox 的架构设计和实现原理" data-en="Learn about Canbox architecture and implementation">了解 Canbox 的架构设计和实现原理</p>
-                </a>
-                <a href="./app-dev.html" class="doc-card">
-                    <div class="doc-icon">🛠️</div>
-                    <h3 data-zh="APP 开发文档" data-en="App Development Docs">APP 开发文档</h3>
-                    <p data-zh="学习如何开发 Canbox 应用" data-en="Learn how to develop Canbox apps">学习如何开发 Canbox 应用</p>
-                </a>
-                <a href="./docs.html" class="doc-card">
-                    <div class="doc-icon">🔌</div>
-                    <h3 data-zh="API 文档" data-en="API Documentation">API 文档</h3>
-                    <p data-zh="查看 canbox-core 提供的 API 接口" data-en="View canbox-core API interfaces">查看 canbox-core 提供的 API 接口</p>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 开发者工具 -->
-    <section id="developer" class="developer section">
-        <div class="container">
-            <h2 class="section-title" data-zh="开发者工具" data-en="Developer Tools">开发者工具</h2>
-            <p class="developer-subtitle" data-zh="使用 Canbox Developer 调试、打包和发布你的应用" data-en="Build, debug, package and publish your apps with Canbox Developer">使用 Canbox Developer 调试、打包和发布你的应用</p>
-            <div class="developer-content">
-                <div class="developer-info">
-                    <div class="developer-features">
-                        <div class="developer-feature">
-                            <div class="developer-feature-icon">🚀</div>
-                            <div>
-                                <h3 data-zh="源码调试启动" data-en="Source Debug Launch">源码调试启动</h3>
-                                <p data-zh="选择本地源码目录直接启动调试，自动注入 canbox-core 环境，无需安装即可调试" data-en="Launch directly from a local source directory with canbox-core auto-injected, no install needed">选择本地源码目录直接启动调试，自动注入 canbox-core 环境，无需安装即可调试</p>
-                            </div>
-                        </div>
-                        <div class="developer-feature">
-                            <div class="developer-feature-icon">📦</div>
-                            <div>
-                                <h3 data-zh="一键打包发布" data-en="One-Click Package & Publish">一键打包发布</h3>
-                                <p data-zh="自动按 Canbox 标准结构压成 zip，包含 app.asar、元数据和图标，可直接上传仓库或导入" data-en="Automatically compress to standard Canbox zip with app.asar, metadata and icon, ready for repo or import">自动按 Canbox 标准结构压成 zip，包含 app.asar、元数据和图标，可直接上传仓库或导入</p>
-                            </div>
-                        </div>
-                        <div class="developer-feature">
-                            <div class="developer-feature-icon">🔄</div>
-                            <div>
-                                <h3 data-zh="标准化分发" data-en="Standardized Distribution">标准化分发</h3>
-                                <p data-zh="统一的 zip 结构支持跨平台分发，配合 canbox-manager 仓库功能实现版本更新管理" data-en="Unified zip structure for cross-platform distribution, combined with canbox-manager repos for version management">统一的 zip 结构支持跨平台分发，配合 canbox-manager 仓库功能实现版本更新管理</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="developer-actions">
-                        <a id="downloadDeveloperBtn" target="_blank" class="btn btn-primary">
-                            <span data-zh="下载 Canbox Developer" data-en="Download Canbox Developer">下载 Canbox Developer</span>
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <span class="hero-eyebrow"><span class="dot"></span><span data-zh="开源 · Apache-2.0 · Electron 运行时" data-en="Open source · Apache-2.0 · Electron runtime">开源 · Apache-2.0 · Electron 运行时</span></span>
+                    <h1 class="hero-title">
+                        <span data-zh="一个运行时，" data-en="One runtime,">一个运行时，</span><br>
+                        <span class="accent" data-zh="装下所有桌面应用" data-en="for all desktop apps">装下所有桌面应用</span>
+                    </h1>
+                    <p class="hero-lead">
+                        <span data-zh="canbox-core 提供运行时服务，canbox-manager 负责安装与更新，canbox-developer 辅助调试与打包。每个 APP 按 appId 物理隔离，装、用、升级一条链路跑完。" data-en="canbox-core provides runtime services, canbox-manager handles install and updates, canbox-developer helps debug and package. Every app is physically isolated by appId, covering install, use and upgrade in one flow.">canbox-core 提供运行时服务，canbox-manager 负责安装与更新，canbox-developer 辅助调试与打包。每个 APP 按 appId 物理隔离，装、用、升级一条链路跑完。</span>
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#download" class="btn btn-primary" data-zh="下载 Canbox" data-en="Download Canbox">下载 Canbox</a>
+                        <a href="./apps.html" class="btn btn-secondary" data-zh="浏览应用中心" data-en="Browse App Center">浏览应用中心</a>
+                        <a href="#development" class="btn btn-ghost">
+                            <span data-zh="查看开发文档" data-en="Read the docs">查看开发文档</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
                         </a>
-                        <a href="./app-dev.html" class="btn btn-secondary" data-zh="查看开发指南" data-en="View Dev Guide">查看开发指南</a>
+                    </div>
+                    <div class="hero-meta">
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 20h8"/></svg>
+                            <span data-zh="Linux · Windows · macOS（即将支持）" data-en="Linux · Windows · macOS (coming soon)">Linux · Windows · macOS（即将支持）</span>
+                        </span>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/></svg>
+                            <span data-zh="Apache-2.0 开源许可" data-en="Apache-2.0 licensed">Apache-2.0 开源许可</span>
+                        </span>
                     </div>
                 </div>
-                <div class="developer-screenshot">
-                    <img src="./images/screenshots/AppDev.png" alt="Canbox Developer" loading="lazy">
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- 下载 -->
-    <section id="download" class="download section">
-        <div class="container">
-            <h2 class="section-title" data-zh="下载安装" data-en="Download & Install">下载安装</h2>
-            <div class="download-grid">
-                <a id="downloadManager" target="_blank" class="download-card">
-                    <div class="download-icon">🐧</div>
-                    <h3>Linux</h3>
-                    <p data-zh="AppImage 格式" data-en="AppImage format">AppImage 格式</p>
-                    <span class="download-tag" data-zh="推荐" data-en="Recommended">推荐</span>
-                </a>
-                <a id="downloadManagerWin" target="_blank" class="download-card">
-                    <div class="download-icon">🪟</div>
-                    <h3>Windows</h3>
-                    <p data-zh="安装包格式" data-en="Installer format">安装包格式</p>
-                </a>
-                <div class="download-card download-card-disabled">
-                    <div class="download-icon">🍎</div>
-                    <h3>macOS</h3>
-                    <p data-zh="待支持" data-en="Coming Soon">待支持</p>
-                    <span class="download-tag coming-soon" data-zh="即将推出" data-en="Coming Soon">即将推出</span>
+                <div class="hero-visual">
+                    <div class="window">
+                        <div class="window-bar">
+                            <span class="window-dot"></span><span class="window-dot"></span><span class="window-dot"></span>
+                            <span class="window-title">Canbox Manager</span>
+                        </div>
+                        <img class="window-img" src="./images/screenshots/MyApps.png" alt="Canbox Manager - 我的 APP">
+                    </div>
+                    <div class="float-card float-card--a">
+                        <span class="float-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                        </span>
+                        <span><b data-zh="29" data-en="29">29</b> <span data-zh="IPC 通道" data-en="IPC channels">IPC 通道</span></span>
+                    </div>
+                    <div class="float-card float-card--b">
+                        <span class="float-icon green">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+                        </span>
+                        <span data-zh="appId 数据隔离" data-en="appId isolation">appId 数据隔离</span>
+                    </div>
                 </div>
             </div>
-            <h3 class="download-subgroup-title" data-zh="开发者工具" data-en="Developer Tool">开发者工具</h3>
-            <div class="download-grid">
-                <a id="downloadDeveloper" target="_blank" class="download-card">
-                    <div class="download-icon">🛠️</div>
-                    <h3>Canbox Developer</h3>
-                    <p data-zh="APP 调试与打包发布工具" data-en="APP debug and packaging tool">APP 调试与打包发布工具</p>
-                    <span class="download-tag" data-zh="跨平台" data-en="Cross-platform">跨平台</span>
-                </a>
+
+            <!-- 统计条 -->
+            <div class="container">
+                <div class="stat-strip">
+                    <div class="stat">
+                        <b id="statApps">—</b>
+                        <span data-zh="收录应用" data-en="Apps listed">收录应用</span>
+                    </div>
+                    <div class="stat">
+                        <b>3</b>
+                        <span data-zh="支持平台" data-en="Platforms">支持平台</span>
+                    </div>
+                    <div class="stat">
+                        <b>29</b>
+                        <span data-zh="运行时 IPC 通道" data-en="Runtime IPC channels">运行时 IPC 通道</span>
+                    </div>
+                    <div class="stat">
+                        <b>Apache-2.0</b>
+                        <span data-zh="开源许可" data-en="Open source license">开源许可</span>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- 热门应用 -->
+        <section class="section" id="showcase">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="目录" data-en="Catalog">目录</span>
+                        <h2 class="section-title" data-zh="热门应用" data-en="Popular apps">热门应用</h2>
+                        <p class="section-sub" data-zh="来自 Canbox 官方目录，可直接在 canbox-manager 中安装。" data-en="Served from the official Canbox catalog and installable directly in canbox-manager.">来自 Canbox 官方目录，可直接在 canbox-manager 中安装。</p>
+                    </div>
+                    <span class="sync-chip is-loading" id="homeSyncChip">
+                        <span class="sync-dot"></span>
+                        <span data-zh="正在读取目录..." data-en="Loading catalog...">正在读取目录...</span>
+                    </span>
+                </div>
+                <div class="showcase-grid" id="homeApps"></div>
+                <div class="showcase-foot">
+                    <a href="./apps.html" class="btn btn-secondary btn-sm">
+                        <span data-zh="浏览全部应用" data-en="Browse all apps">浏览全部应用</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 功能特性 -->
+        <section class="section section--surface" id="features">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="能力" data-en="Capabilities">能力</span>
+                        <h2 class="section-title" data-zh="一个运行时该有的能力" data-en="Everything a runtime should do">一个运行时该有的能力</h2>
+                        <p class="section-sub" data-zh="从应用到运行时，从安装到更新，覆盖桌面应用完整生命周期。" data-en="From apps to runtime, from install to update, covering the full desktop app lifecycle.">从应用到运行时，从安装到更新，覆盖桌面应用完整生命周期。</p>
+                    </div>
+                </div>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="应用管理" data-en="App management">应用管理</h3>
+                        <p class="feature-desc" data-zh="导入、删除、启动、清理数据，按 appId 物理隔离。" data-en="Import, remove, launch and wipe data, isolated by appId.">导入、删除、启动、清理数据，按 appId 物理隔离。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="网页应用" data-en="Web apps">网页应用</h3>
+                        <p class="feature-desc" data-zh="任意网址封装为桌面应用，自动抓取 PWA 信息。" data-en="Turn any URL into a desktop app with PWA metadata auto-filled.">任意网址封装为桌面应用，自动抓取 PWA 信息。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M6 21v-3M18 9v3a3 3 0 0 1-3 3h-3"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="应用仓库" data-en="App repositories">应用仓库</h3>
+                        <p class="feature-desc" data-zh="添加 GitHub 仓库源，浏览和安装社区贡献的应用。" data-en="Add GitHub sources to browse and install community apps.">添加 GitHub 仓库源，浏览和安装社区贡献的应用。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="核心服务" data-en="Core services">核心服务</h3>
+                        <p class="feature-desc" data-zh="store、db、dialog 等 29 个 IPC 通道，黑盒式数据隔离。" data-en="29 IPC channels for store, db and dialog, with black-box isolation.">store、db、dialog 等 29 个 IPC 通道，黑盒式数据隔离。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l-8.9 8.9a2 2 0 1 0 2.8 2.8l8.9-8.9a1 1 0 0 0 1.4 0l2.6-2.6a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0Z"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="开发工具" data-en="Developer tools">开发工具</h3>
+                        <p class="feature-desc" data-zh="源码调试启动、一键打包发布，产出标准 zip。" data-en="Debug from source and package to a standard zip in one click.">源码调试启动、一键打包发布，产出标准 zip。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9 9 0 0 0-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9 9 0 0 0 6.4-2.6L21 16"/><path d="M21 21v-5h-5"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="自动更新" data-en="Auto update">自动更新</h3>
+                        <p class="feature-desc" data-zh="基于 GitHub Releases，启动检查，也支持手动触发。" data-en="Update from GitHub Releases, checked on launch or manually.">基于 GitHub Releases，启动检查，也支持手动触发。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v1"/><path d="M3 7v10a2 2 0 0 0 2 2h6"/><path d="m18 13 3 3-3 3"/><path d="M21 16h-8"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="文件任务" data-en="File tasks">文件任务</h3>
+                        <p class="feature-desc" data-zh="导入等文件操作统一排队，进度与结果可追踪。" data-en="File operations are queued with trackable progress and results.">导入等文件操作统一排队，进度与结果可追踪。</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        </div>
+                        <h3 class="feature-title" data-zh="多平台" data-en="Multi-platform">多平台</h3>
+                        <p class="feature-desc" data-zh="基于 Electron，覆盖 Linux、Windows 与 macOS。" data-en="Powered by Electron, covering Linux, Windows and macOS.">基于 Electron，覆盖 Linux、Windows 与 macOS。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 截图墙 -->
+        <section class="section" id="screenshots">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="界面" data-en="Interface">界面</span>
+                        <h2 class="section-title" data-zh="一屏看清管理器的样子" data-en="See the manager at a glance">一屏看清管理器的样子</h2>
+                        <p class="section-sub" data-zh="安装、仓库、调试、设置，点击任意截图放大查看。" data-en="Install, repositories, debugging and settings. Click any shot to zoom.">安装、仓库、调试、设置，点击任意截图放大查看。</p>
+                    </div>
+                </div>
+                <div class="shot-wall">
+                    <button class="shot" data-caption="我的 APP">
+                        <img src="./images/screenshots/MyApps.png" alt="我的 APP" loading="lazy">
+                        <span class="shot-cap" data-zh="我的 APP" data-en="My Apps">我的 APP</span>
+                    </button>
+                    <button class="shot" data-caption="创建网页应用">
+                        <img src="./images/screenshots/MyApps-CreateWebApp.png" alt="创建网页应用" loading="lazy">
+                        <span class="shot-cap" data-zh="创建网页应用" data-en="Create Web App">创建网页应用</span>
+                    </button>
+                    <button class="shot" data-caption="APP 仓库">
+                        <img src="./images/screenshots/AppRepos.png" alt="APP 仓库" loading="lazy">
+                        <span class="shot-cap" data-zh="APP 仓库" data-en="App Repository">APP 仓库</span>
+                    </button>
+                    <button class="shot" data-caption="添加 APP 源">
+                        <img src="./images/screenshots/AddAppSource.png" alt="添加 APP 源" loading="lazy">
+                        <span class="shot-cap" data-zh="添加 APP 源" data-en="Add App Source">添加 APP 源</span>
+                    </button>
+                    <button class="shot" data-caption="APP 开发">
+                        <img src="./images/screenshots/AppDev.png" alt="APP 开发" loading="lazy">
+                        <span class="shot-cap" data-zh="APP 开发" data-en="App Development">APP 开发</span>
+                    </button>
+                    <button class="shot" data-caption="设置">
+                        <img src="./images/screenshots/Settings.png" alt="设置" loading="lazy">
+                        <span class="shot-cap" data-zh="设置" data-en="Settings">设置</span>
+                    </button>
+                    <button class="shot" data-caption="日志查看">
+                        <img src="./images/screenshots/LogViewer.png" alt="日志查看" loading="lazy">
+                        <span class="shot-cap" data-zh="日志查看" data-en="Log Viewer">日志查看</span>
+                    </button>
+                    <button class="shot" data-caption="关于">
+                        <img src="./images/screenshots/About.png" alt="关于" loading="lazy">
+                        <span class="shot-cap" data-zh="关于" data-en="About">关于</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 三步上手 -->
+        <section class="section section--surface" id="usage">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="上手" data-en="Getting started">上手</span>
+                        <h2 class="section-title" data-zh="三步开始使用" data-en="Up and running in three steps">三步开始使用</h2>
+                        <p class="section-sub" data-zh="不需要配置环境，安装后即可获取应用。" data-en="No environment setup needed. Install and get apps right away.">不需要配置环境，安装后即可获取应用。</p>
+                    </div>
+                </div>
+                <div class="step-grid">
+                    <div class="step-card">
+                        <span class="step-num">1</span>
+                        <h3 data-zh="安装 Canbox" data-en="Install Canbox">安装 Canbox</h3>
+                        <p data-zh="下载对应平台的安装包，启动后进入 canbox-manager。" data-en="Download the package for your platform and launch canbox-manager.">下载对应平台的安装包，启动后进入 canbox-manager。</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">2</span>
+                        <h3 data-zh="获取应用" data-en="Get apps">获取应用</h3>
+                        <p data-zh="从应用中心一键安装，或导入开发者打包好的 zip。" data-en="Install from the App Center, or import a zip packaged by a developer.">从应用中心一键安装，或导入开发者打包好的 zip。</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-num">3</span>
+                        <h3 data-zh="创建网页应用" data-en="Create web apps">创建网页应用</h3>
+                        <p data-zh="输入网址自动抓取 PWA 信息，封装为独立桌面应用。" data-en="Enter a URL, auto-fill PWA metadata and wrap it as a desktop app.">输入网址自动抓取 PWA 信息，封装为独立桌面应用。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 开发文档 -->
+        <section class="section" id="development">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="文档" data-en="Docs">文档</span>
+                        <h2 class="section-title" data-zh="开发文档" data-en="Documentation">开发文档</h2>
+                        <p class="section-sub" data-zh="从架构到 API，再到打包发布，按需查阅。" data-en="From architecture to API and publishing, read what you need.">从架构到 API，再到打包发布，按需查阅。</p>
+                    </div>
+                </div>
+                <div class="doc-grid">
+                    <a href="./canbox-dev.html" class="doc-card">
+                        <span class="doc-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+                        </span>
+                        <span>
+                            <h3 data-zh="Canbox 开发文档" data-en="Canbox Development Docs">Canbox 开发文档</h3>
+                            <p data-zh="三层架构、运行时原理与工程结构。" data-en="Three-layer architecture, runtime design and project structure.">三层架构、运行时原理与工程结构。</p>
+                        </span>
+                        <span class="doc-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </a>
+                    <a href="./app-dev.html" class="doc-card">
+                        <span class="doc-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6"/><path d="m16 6 6 6-6 6"/></svg>
+                        </span>
+                        <span>
+                            <h3 data-zh="APP 开发文档" data-en="App Development Docs">APP 开发文档</h3>
+                            <p data-zh="项目结构、元数据、调试与发布流程。" data-en="Project structure, metadata, debugging and publishing.">项目结构、元数据、调试与发布流程。</p>
+                        </span>
+                        <span class="doc-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </a>
+                    <a href="./docs.html" class="doc-card">
+                        <span class="doc-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                        </span>
+                        <span>
+                            <h3 data-zh="API 文档" data-en="API Reference">API 文档</h3>
+                            <p data-zh="store、db、dialog 等运行时 API 参考。" data-en="Runtime API reference for store, db, dialog and more.">store、db、dialog 等运行时 API 参考。</p>
+                        </span>
+                        <span class="doc-arrow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 开发者工具 -->
+        <section class="section section--surface" id="developer">
+            <div class="container">
+                <div class="developer-panel">
+                    <div class="developer-info">
+                        <div class="developer-kicker" data-zh="工具" data-en="Tools">工具</div>
+                        <h2 data-zh="Canbox Developer" data-en="Canbox Developer">Canbox Developer</h2>
+                        <p class="developer-subtitle" data-zh="调试、打包和发布你的应用" data-en="Debug, package and publish your apps">调试、打包和发布你的应用</p>
+                        <div class="developer-features">
+                            <div class="developer-feature">
+                                <span class="developer-feature-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4M3 5h4M6 17v4M4 19h4"/><path d="m11 4 9 9-4 4-9-9Z"/></svg>
+                                </span>
+                                <div>
+                                    <h3 data-zh="源码调试启动" data-en="Debug from source">源码调试启动</h3>
+                                    <p data-zh="选择本地源码目录直接启动，自动注入 canbox-core 环境。" data-en="Launch from a local source directory with canbox-core auto-injected.">选择本地源码目录直接启动，自动注入 canbox-core 环境。</p>
+                                </div>
+                            </div>
+                            <div class="developer-feature">
+                                <span class="developer-feature-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m21 8-8-5-8 5 8 5 8-5Z"/><path d="M3 8v8l8 5 8-5V8"/></svg>
+                                </span>
+                                <div>
+                                    <h3 data-zh="一键打包" data-en="One-click packaging">一键打包</h3>
+                                    <p data-zh="按标准结构压成 zip，包含 app.asar、元数据和图标。" data-en="Package a standard zip with app.asar, metadata and icon.">按标准结构压成 zip，包含 app.asar、元数据和图标。</p>
+                                </div>
+                            </div>
+                            <div class="developer-feature">
+                                <span class="developer-feature-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                                </span>
+                                <div>
+                                    <h3 data-zh="标准化分发" data-en="Standard distribution">标准化分发</h3>
+                                    <p data-zh="统一 zip 结构跨平台分发，配合仓库实现版本更新。" data-en="A unified zip structure for cross-platform distribution and updates.">统一 zip 结构跨平台分发，配合仓库实现版本更新。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="developer-actions">
+                            <a id="downloadDeveloperBtn" target="_blank" class="btn btn-primary">
+                                <span data-zh="下载 Canbox Developer" data-en="Download Canbox Developer">下载 Canbox Developer</span>
+                            </a>
+                            <a href="./app-dev.html" class="btn btn-secondary" data-zh="查看开发指南" data-en="View Dev Guide">查看开发指南</a>
+                        </div>
+                    </div>
+                    <div class="developer-screenshot">
+                        <img src="./images/screenshots/AppDev.png" alt="Canbox Developer" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 下载 -->
+        <section class="section" id="download">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow" data-zh="下载" data-en="Download">下载</span>
+                        <h2 class="section-title" data-zh="下载安装" data-en="Download & install">下载安装</h2>
+                        <p class="section-sub" data-zh="选择你的平台，直接获取最新版本。" data-en="Pick your platform and grab the latest build.">选择你的平台，直接获取最新版本。</p>
+                    </div>
+                </div>
+                <div class="download-grid">
+                    <a id="downloadManager" target="_blank" class="download-card">
+                        <div class="download-top">
+                            <span class="download-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg>
+                            </span>
+                            <span class="download-tag" data-zh="推荐" data-en="Recommended">推荐</span>
+                        </div>
+                        <h3>Linux</h3>
+                        <p data-zh="AppImage 格式" data-en="AppImage format">AppImage 格式</p>
+                    </a>
+                    <a id="downloadManagerWin" target="_blank" class="download-card">
+                        <div class="download-top">
+                            <span class="download-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+                            </span>
+                        </div>
+                        <h3>Windows</h3>
+                        <p data-zh="安装包格式" data-en="Installer format">安装包格式</p>
+                    </a>
+                    <div class="download-card download-card-disabled">
+                        <div class="download-top">
+                            <span class="download-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                            </span>
+                            <span class="download-tag coming-soon" data-zh="即将推出" data-en="Coming soon">即将推出</span>
+                        </div>
+                        <h3>macOS</h3>
+                        <p data-zh="待支持" data-en="Coming soon">待支持</p>
+                    </div>
+                    <a id="downloadDeveloper" target="_blank" class="download-card">
+                        <div class="download-top">
+                            <span class="download-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l-8.9 8.9a2 2 0 1 0 2.8 2.8l8.9-8.9a1 1 0 0 0 1.4 0l2.6-2.6a1 1 0 0 0 0-1.4l-2.6-2.6a1 1 0 0 0-1.4 0Z"/></svg>
+                            </span>
+                            <span class="download-tag" data-zh="跨平台" data-en="Cross-platform">跨平台</span>
+                        </div>
+                        <h3>Canbox Developer</h3>
+                        <p data-zh="APP 调试与打包工具" data-en="App debug and packaging tool">APP 调试与打包工具</p>
+                    </a>
+                </div>
+                <div class="download-cta">
+                    <p data-zh="所有安装包由 GitHub Releases 分发，下载后可在应用内自动检查更新。" data-en="All installers are distributed via GitHub Releases, with in-app update checks.">所有安装包由 GitHub Releases 分发，下载后可在应用内自动检查更新。</p>
+                    <a href="https://github.com/canbox-io/canbox-manager/releases" target="_blank" class="btn btn-secondary btn-sm" data-zh="查看所有版本" data-en="All releases">查看所有版本</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- 页脚 -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>Canbox</h4>
-                    <p data-zh="轻量级应用运行时平台" data-en="Lightweight Application Runtime Platform">轻量级应用运行时平台</p>
+                    <div class="footer-brand">
+                        <img src="./images/logo.png" alt="Canbox Logo">
+                        <span>Canbox</span>
+                    </div>
+                    <p data-zh="基于 Electron 的桌面应用运行时。安装、隔离、更新，一条链路跑完。" data-en="An Electron-based desktop app runtime covering install, isolation and updates in one flow.">基于 Electron 的桌面应用运行时。安装、隔离、更新，一条链路跑完。</p>
                 </div>
                 <div class="footer-section">
-                    <h4 data-zh="链接" data-en="Links">链接</h4>
+                    <h4 data-zh="产品" data-en="Product">产品</h4>
                     <ul>
-                        <li><a href="https://github.com/canbox-io/canbox-manager" target="_blank">GitHub</a></li>
+                        <li><a href="./apps.html" data-zh="应用中心" data-en="App Center">应用中心</a></li>
+                        <li><a href="#features" data-zh="功能特性" data-en="Features">功能特性</a></li>
+                        <li><a href="#download" data-zh="下载" data-en="Download">下载</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4 data-zh="许可证" data-en="License">许可证</h4>
-                    <p>Apache 2.0</p>
+                    <h4 data-zh="开发" data-en="Develop">开发</h4>
+                    <ul>
+                        <li><a href="./canbox-dev.html" data-zh="Canbox 开发文档" data-en="Canbox Docs">Canbox 开发文档</a></li>
+                        <li><a href="./app-dev.html" data-zh="APP 开发文档" data-en="App Docs">APP 开发文档</a></li>
+                        <li><a href="./docs.html" data-zh="API 文档" data-en="API Reference">API 文档</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-zh="项目" data-en="Project">项目</h4>
+                    <ul>
+                        <li><a href="https://github.com/canbox-io" target="_blank">GitHub</a></li>
+                        <li><a href="https://github.com/canbox-io/canbox-manager/releases" target="_blank" data-zh="发布记录" data-en="Releases">发布记录</a></li>
+                        <li><a href="https://github.com/canbox-io/canbox-manager/blob/main/LICENSE" target="_blank" data-zh="Apache-2.0" data-en="Apache-2.0">Apache-2.0</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p data-zh="© 2026 Canbox. All rights reserved." data-en="© 2026 Canbox. All rights reserved.">&copy; 2026 Canbox. All rights reserved.</p>
+                <p data-zh="开源 · Apache-2.0" data-en="Open source · Apache-2.0">开源 · Apache-2.0</p>
             </div>
         </div>
     </footer>
 
-    <script src="./scripts/main.js"></script>
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <span class="lightbox-caption" id="lightbox-caption"></span>
+    </div>
+
+    <script src="./scripts/main.js?v=20261102c"></script>
+    <script type="module" src="./scripts/home-showcase.js?v=20261102c"></script>
     <script>
         // 运行时填充下载链接（部署平台 + OS 平台的差异全部集中在 scripts/site-config.js）
         document.addEventListener('DOMContentLoaded', function() {
             var ext = window.SITE_CONFIG && window.SITE_CONFIG.external;
             if (!ext) return;
-            // managerDownload 是按 OS 平台隔离的对象 { linux, windows }，
-            // 两个卡各自绑定，不再共用同一个字段（否则 Windows 用户会下到 Linux 包）
             var mgr = ext.managerDownload || {};
             var idToUrl = {
                 downloadManager: mgr.linux,
                 downloadManagerWin: mgr.windows,
-                // developerDownload 是单个跨平台包，无平台维度
                 downloadDeveloper: ext.developerDownload,
                 downloadDeveloperBtn: ext.developerDownload
             };

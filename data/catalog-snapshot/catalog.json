@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-31T07:38:38.259Z",
+  "source": "github",
+  "sourceName": "Canbox 官方 APP 目录",
+  "totalApps": 6,
+  "totalShards": 1,
+  "filterRules": {
+    "includeStatus": [
+      "active",
+      "warning",
+      "critical"
+    ],
+    "includeMinScore": 30,
+    "excludeStatus": [
+      "stale",
+      "removed"
+    ]
+  },
+  "shards": [
+    {
+      "id": 1,
+      "file": "catalogs/shard-001.json",
+      "appCount": 6,
+      "maxScore": 100,
+      "minScore": 100
+    }
+  ]
+}
