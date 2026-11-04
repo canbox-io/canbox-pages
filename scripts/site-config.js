@@ -11,6 +11,9 @@
         siteRoot: '/',
         external: {
             homepage: `https://github.com/${ORG}/canbox-pages`,
+            rawBase: 'https://raw.githubusercontent.com',
+            catalogRepo: `https://github.com/${ORG}/canbox-catalog`,
+            catalogIssueNew: `https://github.com/${ORG}/canbox-catalog/issues/new`,
             managerRelease: `https://github.com/${ORG}/canbox-manager/releases`,
             managerDownload: {
                 linux: `https://github.com/${ORG}/canbox-manager/releases/latest/download/Canbox-linux-x86_64.sh`,
@@ -19,7 +22,9 @@
             developerRepo: `https://github.com/${ORG}/canbox-developer`,
             developerRelease: `https://github.com/${ORG}/canbox-developer/releases`,
             developerDownload: `https://github.com/${ORG}/canbox-developer/releases`,
-            topicGuide: `https://github.com/search?q=topic%3Acanbox-app&type=repositories`
+            topicGuide: `https://github.com/search?q=topic%3Acanbox-app&type=repositories`,
+            appRegistration: `https://github.com/${ORG}/canbox-catalog/issues/new?template=app-registration.yml`,
+            appRegistrationList: `https://github.com/${ORG}/canbox-catalog/issues?q=is%3Aissue+author%3A%40me`
         }
     };
 })();

@@ -94,9 +94,22 @@ function highlightActiveNav() {
     });
 }
 
+// 外部链接统一从 site-config.js 的 SITE_CONFIG 取值
+function applyExternalLinks() {
+    const external = (window.SITE_CONFIG && window.SITE_CONFIG.external) || {};
+    document.querySelectorAll('[data-external]').forEach(el => {
+        const url = external[el.getAttribute('data-external')];
+        if (!url) return;
+        el.setAttribute('href', url);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+    });
+}
+
 // 页面加载时初始化
 document.addEventListener('DOMContentLoaded', () => {
     initLanguage();
+    applyExternalLinks();
     highlightActiveNav();
 });
 

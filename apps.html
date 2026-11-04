@@ -7,8 +7,8 @@
     <title data-zh="应用中心 - Canbox" data-en="App Center - Canbox">应用中心 - Canbox</title>
     <link rel="icon" type="image/png" href="./images/logo_128x128.png">
     <link rel="stylesheet" href="./styles/main.css?v=20261102c">
-    <link rel="stylesheet" href="./styles/apps.css?v=20261102c">
-    <script src="./scripts/site-config.js?v=20261102d"></script>
+    <link rel="stylesheet" href="./styles/apps.css?v=20261104a">
+    <script src="./scripts/site-config.js?v=20261104a"></script>
 </head>
 <body>
     <!-- 导航 -->
@@ -22,6 +22,7 @@
                 <li><a href="./index.html#features" data-zh="功能特性" data-en="Features">功能特性</a></li>
                 <li><a href="./index.html#screenshots" data-zh="界面预览" data-en="Screenshots">界面预览</a></li>
                 <li><a href="./apps.html" class="active" data-zh="应用中心" data-en="App Center">应用中心</a></li>
+                <li><a href="./register.html" data-zh="APP 登记" data-en="Register">APP 登记</a></li>
                 <li><a href="./index.html#development" data-zh="开发文档" data-en="Docs">开发文档</a></li>
             </ul>
             <div class="nav-right">
@@ -41,6 +42,10 @@
                     <span class="eyebrow">Canbox Catalog</span>
                     <h1 data-zh="应用中心" data-en="App Center">应用中心</h1>
                     <p data-zh="浏览、搜索并安装基于 Canbox 开发的桌面应用。目录数据来自官方 Catalog，安装后可在 canbox-manager 中直接启动。" data-en="Browse, search and install desktop apps built on Canbox. Catalog data comes from the official source and launches directly in canbox-manager.">浏览、搜索并安装基于 Canbox 开发的桌面应用。目录数据来自官方 Catalog，安装后可在 canbox-manager 中直接启动。</p>
+                    <div class="store-title-actions">
+                        <a href="./register.html" class="btn btn-primary btn-sm" data-zh="登记你的 APP" data-en="Register your app">登记你的 APP</a>
+                        <a href="#submitSection" class="btn btn-secondary btn-sm" data-zh="查看发布流程" data-en="Publishing steps">查看发布流程</a>
+                    </div>
                 </div>
                 <div class="store-top-right">
                     <div class="store-stats" id="storeStats"></div>
@@ -60,11 +65,15 @@
                     </div>
                     <div class="side-block side-note">
                         <h3 data-zh="收录说明" data-en="Listing notes">收录说明</h3>
-                        <p data-zh="收录只校验 topic、.canbox-app 与 package.json；能否下载还取决于对应的 Release 资产。" data-en="Listing validates the topic, .canbox-app and package.json; downloading also requires a matching release asset.">收录只校验 topic、<code>.canbox-app</code> 与 <code>package.json</code>；能否下载还取决于对应的 Release 资产。</p>
+                        <p data-zh="收录校验 .canbox-app、package.json 与准入规则；无 canbox-app topic 时，仓库所有者可自助登记。" data-en="Listing validates .canbox-app, package.json and the admission rules; without the canbox-app topic, the repository owner can register the app.">收录校验 <code>.canbox-app</code>、<code>package.json</code> 与准入规则；无 <code>canbox-app</code> topic 时，仓库所有者可自助登记。</p>
                     </div>
                     <div class="side-cta">
                         <h3 data-zh="发布你的应用" data-en="Publish your app">发布你的应用</h3>
-                        <p data-zh="按标准结构打包并发布 Release，添加 canbox-app topic 即可被收录。" data-en="Package and publish a release with the standard structure, then add the canbox-app topic.">按标准结构打包并发布 Release，添加 canbox-app topic 即可被收录。</p>
+                        <p data-zh="按标准结构打包并发布 Release 后，提交登记 1–2 分钟即可入目录；带 canbox-app topic 的仓库也会被自动发现。" data-en="After packaging and publishing a release in the standard structure, submitting a registration lists the app within 1–2 minutes; repositories with the canbox-app topic are also discovered automatically.">按标准结构打包并发布 Release 后，提交登记 1–2 分钟即可入目录；带 canbox-app topic 的仓库也会被自动发现。</p>
+                        <a href="./register.html" class="btn btn-secondary btn-sm">
+                            <span data-zh="登记你的 APP" data-en="Register your app">登记你的 APP</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </a>
                         <a href="#submitSection" class="btn btn-secondary btn-sm">
                             <span data-zh="查看发布流程" data-en="See publishing steps">查看发布流程</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -131,16 +140,17 @@
                                     <p><a href="./app-dev.html#publish" data-zh="查看完整发布流程" data-en="View the full publish guide">查看完整发布流程</a></p>
                                 </li>
                                 <li>
-                                    <strong data-zh="添加 canbox-app Topic" data-en="Add canbox-app Topic">添加 canbox-app Topic</strong>
-                                    <p data-zh="在 GitHub 仓库的 Settings → Topics 中添加 canbox-app 标签。系统会自动发现你的应用，无需提交 PR。" data-en="Add the canbox-app topic in your GitHub repo Settings → Topics. The system will automatically discover your app, no PR needed.">在 GitHub 仓库的 Settings → Topics 中添加 <code>canbox-app</code> 标签。系统会自动发现你的应用，无需提交 PR。</p>
+                                    <strong data-zh="让目录发现你的应用" data-en="Make your app discoverable">让目录发现你的应用</strong>
+                                    <p data-zh="任选其一：1）在 GitHub 仓库的 Settings → Topics 中添加 canbox-app，系统会自动发现；2）提交 APP 登记 Issue，系统校验后 1–2 分钟写入目录。组织仓库必须带 canbox-app topic 才能登记。" data-en="Either: 1) add the canbox-app topic in your GitHub repo Settings → Topics and the system discovers it automatically; 2) submit an app registration issue and the system lists it within 1–2 minutes after validation. Repositories owned by a GitHub organization must carry the canbox-app topic to be registered.">任选其一：1）在 GitHub 仓库的 Settings → Topics 中添加 <code>canbox-app</code>，系统会自动发现；2）提交 APP 登记 Issue，系统校验后 1–2 分钟写入目录。组织仓库必须带 <code>canbox-app</code> topic 才能登记。</p>
+                                    <p><a href="./register.html" data-zh="提交 APP 登记" data-en="Submit app registration">提交 APP 登记</a></p>
                                 </li>
                             </ol>
 
                             <div class="tips">
                                 <h3 data-zh="注意事项" data-en="Notes">注意事项</h3>
                                 <ul>
-                                    <li data-zh="Catalog 收录不等于可下载：收录只检查 topic、.canbox-app 和 package.json，下载还需要对应的 GitHub Release 资产" data-en="Being listed in the Catalog does not mean it is downloadable: listing checks only the topic, .canbox-app and package.json; downloading also requires a matching GitHub Release asset">Catalog 收录不等于可下载：收录只检查 topic、<code>.canbox-app</code> 和 <code>package.json</code>，下载还需要对应的 GitHub Release 资产</li>
-                                    <li data-zh="新仓库添加 topic 后通常在下一个整点被发现；已创建仓库后补 topic 需等待每周一的全量对账（reconcile），需要立即收录时可手动触发 Reconcile workflow" data-en="New repositories are usually discovered at the next hourly run after adding the topic. Adding the topic to an existing repository is handled by the weekly reconciliation (reconcile); trigger the Reconcile workflow manually to list it immediately">新仓库添加 topic 后通常在下一个整点被发现；已创建仓库后补 topic 需等待每周一的全量对账（reconcile），需要立即收录时可手动触发 Reconcile workflow</li>
+                                    <li data-zh="Catalog 收录不等于可下载：收录校验 .canbox-app、package.json 与准入规则（组织仓库必须带 topic），下载还需要对应的 GitHub Release 资产" data-en="Being listed in the Catalog does not mean it is downloadable: listing validates .canbox-app, package.json and the admission rules (organization repositories must carry the topic); downloading also requires a matching GitHub Release asset">Catalog 收录不等于可下载：收录校验 <code>.canbox-app</code>、<code>package.json</code> 与准入规则（组织仓库必须带 topic），下载还需要对应的 GitHub Release 资产</li>
+                                    <li data-zh="新仓库添加 topic 后通常在下一个整点被发现；已创建仓库后补 topic 需等待每周一的全量对账（reconcile）。需要立即收录时，可提交 APP 登记（1–2 分钟写入目录）或手动触发 Reconcile workflow" data-en="New repositories are usually discovered at the next hourly run after adding the topic. Adding the topic to an existing repository is handled by the weekly reconciliation (reconcile). To list it immediately, submit an app registration (listed within 1–2 minutes) or trigger the Reconcile workflow manually">新仓库添加 topic 后通常在下一个整点被发现；已创建仓库后补 topic 需等待每周一的全量对账（reconcile）。需要立即收录时，可提交 APP 登记（1–2 分钟写入目录）或手动触发 Reconcile workflow</li>
                                     <li data-zh=".canbox-app 文件中的 type 字段必填且固定为 native；不应使用 web 或 pwa，web 类型仅限 canbox-manager 内部创建的网页应用" data-en="The type field in .canbox-app is required and must be native; do not use web or pwa. The web type is reserved for web apps created inside canbox-manager">.canbox-app 文件中的 <code>type</code> 字段必填且固定为 <code>native</code>；不应使用 <code>web</code> 或 <code>pwa</code>，<code>web</code> 类型仅限 canbox-manager 内部创建的网页应用</li>
                                     <li data-zh="native 类型应用必须填写 electron.range 字段" data-en="Native apps must specify the electron.range field">native 类型应用必须填写 <code>electron.range</code> 字段</li>
                                     <li data-zh="logo 文件路径相对于仓库根目录，默认取 logo.png" data-en="Logo file path is relative to the repository root, defaults to logo.png">logo 文件路径相对于仓库根目录，默认取 <code>logo.png</code></li>
@@ -197,6 +207,6 @@
         </div>
     </footer>
 
-    <script type="module" src="./scripts/apps-main.js?v=20261102c"></script>
+    <script type="module" src="./scripts/apps-main.js?v=20261104a"></script>
 </body>
 </html>

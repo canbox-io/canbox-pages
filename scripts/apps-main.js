@@ -405,6 +405,18 @@ function switchLanguage(lang) {
     renderAll();
 }
 
+function applyExternalLinks() {
+    const external = (window.SITE_CONFIG && window.SITE_CONFIG.external) || {};
+    document.querySelectorAll('[data-external]').forEach(el => {
+        const key = el.getAttribute('data-external');
+        const url = external[key];
+        if (!url) return;
+        el.setAttribute('href', url);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener');
+    });
+}
+
 function initHeaderState() {
     const header = document.querySelector('.header');
     if (!header) return;
@@ -415,6 +427,7 @@ function initHeaderState() {
 
 function init() {
     bindEvents();
+    applyExternalLinks();
     initHeaderState();
     switchLanguage(currentLang);
     loadApps();

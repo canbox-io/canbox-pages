@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" data-zh="Canbox APP 登记 - 填写仓库地址并生成 GitHub 登记单" data-en="Canbox App Registration - submit your repository as a GitHub issue" content="Canbox APP 登记 - 填写仓库地址并生成 GitHub 登记单">
+    <title data-zh="APP 登记 - Canbox" data-en="App Registration - Canbox">APP 登记 - Canbox</title>
+    <link rel="icon" type="image/png" href="./images/logo_128x128.png">
+    <link rel="stylesheet" href="./styles/main.css?v=20261104a">
+    <link rel="stylesheet" href="./styles/register.css?v=20261104a">
+    <script src="./scripts/site-config.js?v=20261104a"></script>
+</head>
+<body>
+    <!-- 导航 -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="./index.html" class="logo">
+                <img src="./images/logo.png" alt="Canbox Logo" class="logo-img">
+                <span class="logo-text">Canbox</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="./index.html#features" data-zh="功能特性" data-en="Features">功能特性</a></li>
+                <li><a href="./index.html#screenshots" data-zh="界面预览" data-en="Screenshots">界面预览</a></li>
+                <li><a href="./apps.html" data-zh="应用中心" data-en="App Center">应用中心</a></li>
+                <li><a href="./register.html" class="active" data-zh="APP 登记" data-en="Register">APP 登记</a></li>
+                <li><a href="./index.html#development" data-zh="开发文档" data-en="Docs">开发文档</a></li>
+            </ul>
+            <div class="nav-right">
+                <div class="lang-switch">
+                    <a href="#en">EN</a> / <a href="#zh" class="active">中</a>
+                </div>
+                <a href="./index.html#download" class="btn btn-primary btn-sm" data-zh="下载 Canbox" data-en="Download">下载 Canbox</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="register-main">
+        <div class="container">
+            <div class="register-hero">
+                <span class="eyebrow">Canbox Catalog</span>
+                <h1 data-zh="登记你的 APP" data-en="Register your app">登记你的 APP</h1>
+                <p data-zh="填写仓库地址，页面会先检查仓库里的 .canbox-app 与 package.json，再生成一份已填好的 GitHub 登记单。提交后通常 1–2 分钟进入目录。" data-en="Enter your repository URL. The page checks .canbox-app and package.json first, then generates a pre-filled GitHub registration issue. It usually lands in the catalog within 1–2 minutes.">填写仓库地址，页面会先检查仓库里的 <code>.canbox-app</code> 与 <code>package.json</code>，再生成一份已填好的 GitHub 登记单。提交后通常 1–2 分钟进入目录。</p>
+                <div class="register-steps">
+                    <span class="register-step"><b>1</b><span data-zh="填写仓库地址" data-en="Enter repository URL">填写仓库地址</span></span>
+                    <span class="register-step"><b>2</b><span data-zh="自动检查内容" data-en="Automatic check">自动检查内容</span></span>
+                    <span class="register-step"><b>3</b><span data-zh="在 GitHub 点 Create" data-en="Click Create on GitHub">在 GitHub 点 Create</span></span>
+                </div>
+            </div>
+
+            <div class="register-layout">
+                <section class="register-card">
+                    <form id="registerForm" novalidate>
+                        <label class="register-field">
+                            <span class="register-label" data-zh="GitHub 仓库地址" data-en="GitHub repository URL">GitHub 仓库地址</span>
+                            <input type="url" id="repoUrl" name="repoUrl" autocomplete="off" spellcheck="false"
+                                   data-placeholder-zh="https://github.com/owner/repo" data-placeholder-en="https://github.com/owner/repo"
+                                   placeholder="https://github.com/owner/repo">
+                            <span class="register-hint" data-zh="仅支持 https://github.com/owner/repo 形式的公开仓库。" data-en="Only public repositories in the form https://github.com/owner/repo are supported.">仅支持 <code>https://github.com/owner/repo</code> 形式的公开仓库。</span>
+                        </label>
+
+                        <fieldset class="register-field register-identity">
+                            <legend class="register-label" data-zh="身份声明" data-en="Identity claim">身份声明</legend>
+                            <label class="register-radio">
+                                <input type="radio" name="identity" value="owner" checked>
+                                <span data-zh="我是该仓库的所有者" data-en="I own this repository">我是该仓库的所有者</span>
+                            </label>
+                            <label class="register-radio">
+                                <input type="radio" name="identity" value="topic">
+                                <span data-zh="仓库已添加 canbox-app topic" data-en="The repository already has the canbox-app topic">仓库已添加 <code>canbox-app</code> topic</span>
+                            </label>
+                            <span class="register-hint" data-zh="组织仓库必须带 canbox-app topic；如果两者都不满足，登记会被拒绝。" data-en="Organization repositories must carry the canbox-app topic; if neither applies, registration is rejected.">组织仓库必须带 <code>canbox-app</code> topic；如果两者都不满足，登记会被拒绝。</span>
+                        </fieldset>
+
+                        <label class="register-field">
+                            <span class="register-label" data-zh="备注（可选）" data-en="Note (optional)">备注（可选）</span>
+                            <textarea id="note" name="note" rows="3" maxlength="500"
+                                      data-placeholder-zh="例如：应用的中文名、期望的分类" data-placeholder-en="e.g. app display name or preferred category"
+                                      placeholder="例如：应用的中文名、期望的分类"></textarea>
+                        </label>
+
+                        <div class="register-actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn" data-zh="检查并生成登记单" data-en="Check and generate issue">检查并生成登记单</button>
+                            <span class="register-fallback"><span data-zh="有 canbox-app topic 时也可能已被自动发现；也可" data-en="Apps with the canbox-app topic may already be discovered automatically; you can also">有 <code>canbox-app</code> topic 时也可能已被自动发现；也可</span> <a data-external="appRegistration" data-zh="直接在 GitHub 填写" data-en="fill it in on GitHub">直接在 GitHub 填写</a></span>
+                        </div>
+                    </form>
+
+                    <div class="register-result" id="registerResult" aria-live="polite"></div>
+                </section>
+
+                <aside class="register-side">
+                    <div class="register-side-block">
+                        <h3 data-zh="准入条件" data-en="Requirements">准入条件</h3>
+                        <ul>
+                            <li data-zh="公开的 GitHub 仓库，可匿名访问" data-en="A public GitHub repository, anonymously accessible">公开的 GitHub 仓库，可匿名访问</li>
+                            <li data-zh="根目录有合法的 .canbox-app 与 package.json" data-en="Valid .canbox-app and package.json at the root">根目录有合法的 <code>.canbox-app</code> 与 <code>package.json</code></li>
+                            <li data-zh="提交者是 owner，或仓库带 canbox-app topic" data-en="The submitter is the owner, or the repo carries the canbox-app topic">提交者是 owner，或仓库带 <code>canbox-app</code> topic</li>
+                            <li data-zh="仅支持 GitHub" data-en="GitHub only">仅支持 GitHub</li>
+                        </ul>
+                    </div>
+                    <div class="register-side-block">
+                        <h3 data-zh="时效" data-en="Timing">时效</h3>
+                        <dl class="register-timing">
+                            <dt data-zh="写入 catalog-data" data-en="Write to catalog-data">写入 catalog-data</dt>
+                            <dd data-zh="约 1–2 分钟" data-en="About 1–2 minutes">约 1–2 分钟</dd>
+                            <dt data-zh="APP 中心可见" data-en="Visible in App Center">APP 中心可见</dt>
+                            <dd data-zh="1–5 分钟" data-en="1–5 minutes">1–5 分钟</dd>
+                            <dt data-zh="canbox-manager 可见" data-en="Visible in canbox-manager">canbox-manager 可见</dt>
+                            <dd data-zh="下次目录刷新" data-en="Next catalog refresh">下次目录刷新</dd>
+                        </dl>
+                    </div>
+                    <div class="register-side-block">
+                        <h3 data-zh="登记之后" data-en="After registration">登记之后</h3>
+                        <p data-zh="登记结果会以评论写回 Issue，成功则自动关闭。之后版本更新由系统自动发现，不需要再次登记。" data-en="The result is commented back on the issue and closed on success. Later version updates are detected automatically; no new registration is needed.">登记结果会以评论写回 Issue，成功则自动关闭。之后版本更新由系统自动发现，不需要再次登记。</p>
+                        <p><a data-external="appRegistrationList" data-zh="查看我的登记" data-en="View my registrations">查看我的登记</a></p>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p data-zh="© 2026 Canbox. All rights reserved." data-en="© 2026 Canbox. All rights reserved.">&copy; 2026 Canbox. All rights reserved.</p>
+                <p data-zh="开源 · Apache-2.0" data-en="Open source · Apache-2.0">开源 · Apache-2.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./scripts/docs.js?v=20261104a"></script>
+    <script src="./scripts/register-page.js?v=20261104a"></script>
+</body>
+</html>
