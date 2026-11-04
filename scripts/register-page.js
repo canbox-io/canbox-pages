@@ -279,13 +279,22 @@
                 ? `<dl class="result-meta">${metaRows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>`
                 : '';
 
+            const nextText = state.popupBlocked
+                ? t('浏览器拦截了新标签页。请点击下方链接打开 GitHub 登记页，确认正文无误后点击 Create issue 提交。', 'The browser blocked the new tab. Open the GitHub issue page with the link below, check the body, then click Create issue.')
+                : t('已在新标签页打开 GitHub 登记页。确认正文无误后，点击 Create issue 提交；提交后 1–2 分钟写入目录。', 'The GitHub issue page is open in a new tab. Check the body, then click Create issue; it lands in the catalog within 1–2 minutes.');
+
+            const linkText = state.popupBlocked
+                ? t('打开 GitHub 登记页', 'Open the GitHub issue page')
+                : t('没有自动打开？点这里', 'Did not open? Click here');
+
             resultEl.innerHTML = `
                 <div class="result-box ${cls}">
                     <p class="result-title">${escapeHtml(title)}</p>
+                    <p class="result-next">${escapeHtml(nextText)}</p>
                     ${listHtml}
                     ${metaHtml}
                     <a class="result-link" href="${escapeHtml(state.issueUrl)}" target="_blank" rel="noopener">
-                        ${escapeHtml(t('已生成登记单，若未自动打开请点这里', 'The issue is ready. Open it here if it did not open.'))}
+                        ${escapeHtml(linkText)}
                     </a>
                 </div>`;
             return;
@@ -324,12 +333,11 @@
             }
 
             const issueUrl = buildIssueUrl(parsed.owner, parsed.repo, identity, noteInput.value);
-            renderResult({ kind: 'done', report, issueUrl });
-
             const opened = window.open(issueUrl, '_blank', 'noopener');
             if (opened) {
                 opened.opener = null;
             }
+            renderResult({ kind: 'done', report, issueUrl, popupBlocked: !opened });
         } catch (err) {
             renderResult({ kind: 'error' });
         } finally {
