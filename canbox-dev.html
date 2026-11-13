@@ -91,7 +91,7 @@
                                 <tr>
                                     <td><strong>canbox-core</strong></td>
                                     <td data-zh="环境层（服务提供层）" data-en="Environment (Service Provider)">环境层（服务提供层）</td>
-                                    <td data-zh="通过 electron -r 预加载，提供统一运行时环境与可选公共服务（store/db/dialog 等）" data-en="Preloaded via electron -r, provides unified runtime environment and optional public services (store/db/dialog, etc.)">通过 <code>electron -r</code> 预加载，提供统一运行时环境与可选公共服务（store/db/dialog 等）</td>
+                                    <td data-zh="通过 electron -r 预加载，提供统一运行时环境与可选公共服务（store/db/whatsNew 等）" data-en="Preloaded via electron -r, provides unified runtime environment and optional public services (store/db/whatsNew, etc.)">通过 <code>electron -r</code> 预加载，提供统一运行时环境与可选公共服务（store/db/whatsNew 等）</td>
                                     <td data-zh="可选" data-en="Optional">可选</td>
                                 </tr>
                                 <tr>
@@ -160,12 +160,11 @@
 │   ├── logger.js        # 统一日志
 │   ├── store.js         # 键值存储（electron-store）
 │   ├── db.js            # 文档数据库（PouchDB）
-│   ├── dialog.js        # 原生对话框
-│   ├── window.js        # 窗口管理 / 通知
-│   ├── lifecycle.js     # 生命周期回调
-│   ├── shortcut.js      # 全局快捷键
-│   ├── sudo.js          # 提权执行
-│   └── misc.js          # 杂项功能
+│   ├── misc.js          # 平台环境 / 诊断
+│   ├── whats-new.js     # 更新内容（lastSeenVersion + CHANGELOG 解析）
+│   ├── canbox-meta.js   # .canbox-app 元数据读写
+│   ├── category.js      # APP 分类解析
+│   └── electron-selector.js  # Electron 版本选择
 └── package.json</code></pre>
 
                         <h3 data-zh="三阶段启动机制" data-en="Three-Phase Startup Mechanism">三阶段启动机制</h3>
@@ -214,7 +213,7 @@
                             </tbody>
                         </table>
 
-                        <h3 data-zh="显性 API（29 个 IPC 通道）" data-en="Explicit API (29 IPC Channels)">显性 API（29 个 IPC 通道）</h3>
+                        <h3 data-zh="显性 API（19 个 IPC 通道）" data-en="Explicit API (19 IPC Channels)">显性 API（19 个 IPC 通道）</h3>
                         <p data-zh="所有 API 通过 window.api.xxx 调用（由各 APP 的 preload.js contextBridge 暴露）。store/db 为黑盒式，APP 不传 appId，由 core 自动路由到 data/{appId}/。" data-en="All APIs are invoked via window.api.xxx (exposed by each APP's preload.js contextBridge). store/db are black-box; APPs do not pass appId, core auto-routes to data/{appId}/.">所有 API 通过 <code>window.api.xxx</code> 调用（由各 APP 的 preload.js <code>contextBridge</code> 暴露）。store/db 为黑盒式，APP 不传 appId，由 core 自动路由到 <code>data/{appId}/</code>。</p>
                         <table>
                             <thead>
@@ -227,12 +226,8 @@
                             <tbody>
                                 <tr><td>store</td><td>4</td><td data-zh="键值存储（get/set/delete/clear）" data-en="Key-value storage (get/set/delete/clear)">键值存储（get/set/delete/clear）</td></tr>
                                 <tr><td>db</td><td>7</td><td data-zh="文档数据库（put/get/allDocs/bulkDocs/remove/find/createIndex）" data-en="Document database (put/get/allDocs/bulkDocs/remove/find/createIndex)">文档数据库（put/get/allDocs/bulkDocs/remove/find/createIndex）</td></tr>
-                                <tr><td>dialog</td><td>3</td><td data-zh="原生对话框（showMessageBox/showOpenDialog/showSaveDialog）" data-en="Native dialogs (showMessageBox/showOpenDialog/showSaveDialog)">原生对话框（showMessageBox/showOpenDialog/showSaveDialog）</td></tr>
-                                <tr><td>window</td><td>2</td><td data-zh="窗口管理（createWindow/notification）" data-en="Window management (createWindow/notification)">窗口管理（createWindow/notification）</td></tr>
-                                <tr><td>lifecycle</td><td>1</td><td data-zh="生命周期（registerCloseCallback）" data-en="Lifecycle (registerCloseCallback)">生命周期（registerCloseCallback）</td></tr>
-                                <tr><td>shortcut</td><td>3</td><td data-zh="全局快捷键（register/unregister/isRegistered）" data-en="Global shortcuts (register/unregister/isRegistered)">全局快捷键（register/unregister/isRegistered）</td></tr>
-                                <tr><td>sudo</td><td>1</td><td data-zh="提权执行（exec）" data-en="Privileged execution (exec)">提权执行（exec）</td></tr>
-                                <tr><td>misc</td><td>8</td><td data-zh="杂项（hello/openUrl/getUserData/getCoreVersion/getCorePath/getPlatformInfo/showItemInFolder/openPath）" data-en="Miscellaneous (hello/openUrl/getUserData/getCoreVersion/getCorePath/getPlatformInfo/showItemInFolder/openPath)">杂项（hello/openUrl/getUserData/getCoreVersion/getCorePath/getPlatformInfo/showItemInFolder/openPath）</td></tr>
+                                <tr><td>misc</td><td>5</td><td data-zh="平台环境 / 诊断（hello/getUserData/getCoreVersion/getCorePath/getPlatformInfo）" data-en="Platform environment / diagnostics (hello/getUserData/getCoreVersion/getCorePath/getPlatformInfo)">平台环境 / 诊断（hello/getUserData/getCoreVersion/getCorePath/getPlatformInfo）</td></tr>
+                                <tr><td>whatsNew</td><td>3</td><td data-zh="更新内容（check/ack/getVersion）" data-en="What's New (check/ack/getVersion)">更新内容（check/ack/getVersion）</td></tr>
                             </tbody>
                         </table>
                         <p data-zh="API 详细签名请参阅 API 文档。" data-en="For detailed API signatures, please refer to the API Documentation.">API 详细签名请参阅 <a href="./docs.html">API 文档</a>。</p>
@@ -279,11 +274,12 @@ global.__CANBOX_CORE_PATH__ = path.resolve(__dirname);  // canbox-core 根目录
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr><td data-zh="APP 管理" data-en="APP Management">APP 管理</td><td>5</td><td data-zh="list / import / remove / launch / clearData" data-en="list / import / remove / launch / clearData">list / import / remove / launch / clearData</td></tr>
-                                <tr><td data-zh="网页应用" data-en="Web App">网页应用</td><td>3</td><td data-zh="fetchManifest / create / edit（自动抓取 PWA manifest、生成独立 main.js、不注入 core）" data-en="fetchManifest / create / edit (auto-scrape PWA manifest, generate standalone main.js, no core injection)">fetchManifest / create / edit（自动抓取 PWA manifest、生成独立 main.js、不注入 core）</td></tr>
+                                <tr><td data-zh="APP 管理" data-en="APP Management">APP 管理</td><td>10</td><td data-zh="list / import / remove / launch / clearData / isRunning / killRunning / repairLauncher / checkUpdates / getReleaseNotes" data-en="list / import / remove / launch / clearData / isRunning / killRunning / repairLauncher / checkUpdates / getReleaseNotes">list / import / remove / launch / clearData / isRunning / killRunning / repairLauncher / checkUpdates / getReleaseNotes</td></tr>
+                                <tr><td data-zh="网页应用" data-en="Web App">网页应用</td><td>5</td><td data-zh="fetchManifest / create / edit / upgradeShell / upgradeAllShells（自动抓取 PWA manifest、生成独立 main.js、不注入 core；外壳可单独升版）" data-en="fetchManifest / create / edit / upgradeShell / upgradeAllShells (auto-scrape PWA manifest, generate standalone main.js, no core injection; shell can be upgraded independently)">fetchManifest / create / edit / upgradeShell / upgradeAllShells（自动抓取 PWA manifest、生成独立 main.js、不注入 core；外壳可单独升版）</td></tr>
                                 <tr><td data-zh="仓库管理" data-en="Repo Management">仓库管理</td><td>4</td><td data-zh="list / add / remove / sync" data-en="list / add / remove / sync">list / add / remove / sync</td></tr>
                                 <tr><td data-zh="设置" data-en="Settings">设置</td><td>3</td><td data-zh="get / set / getAll" data-en="get / set / getAll">get / set / getAll</td></tr>
                                 <tr><td data-zh="文件任务" data-en="File Tasks">文件任务</td><td>3</td><td data-zh="create / cancel / list" data-en="create / cancel / list">create / cancel / list</td></tr>
+                                <tr><td data-zh="更新内容" data-en="What's New">更新内容</td><td>2</td><td data-zh="get / ack（委托 core whatsNew 服务）" data-en="get / ack (delegates to core whatsNew service)">get / ack（委托 core whatsNew 服务）</td></tr>
                                 <tr><td data-zh="缩放" data-en="Zoom">缩放</td><td>3 + 1 事件</td><td data-zh="get / set / reset / onZoomChanged" data-en="get / set / reset / onZoomChanged">get / set / reset / onZoomChanged</td></tr>
                             </tbody>
                         </table>

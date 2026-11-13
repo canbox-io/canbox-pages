@@ -45,6 +45,7 @@
                             <li><a href="#store">store</a></li>
                             <li><a href="#db">db</a></li>
                             <li><a href="#misc">misc</a></li>
+                            <li><a href="#whatsNew">whatsNew</a></li>
                             <li><a href="#native" data-zh="原生能力（APP 自有）" data-en="Native (APP-owned)">原生能力（APP 自有）</a></li>
                         </ul>
                     </nav>
@@ -237,6 +238,54 @@
                         <ul>
                             <li><strong data-zh="应答" data-en="Response">应答</strong> <code>object</code> - <span data-zh="包含 platform、arch、nodeVersion、electronVersion、chromeVersion" data-en="Contains platform, arch, nodeVersion, electronVersion, chromeVersion">包含 <code>platform</code>、<code>arch</code>、<code>nodeVersion</code>、<code>electronVersion</code>、<code>chromeVersion</code></span></li>
                         </ul>
+                    </section>
+
+                    <!-- whatsNew -->
+                    <section id="whatsNew" class="doc-section">
+                        <h2>whatsNew</h2>
+                        <p data-zh="APP 升级后告知用户“改了什么”的通用能力：按 APP 记录 lastSeenVersion，读取并解析 APP 根目录的 CHANGELOG.md，聚合期间所有版本段落（跨多版本升级也完整）。APP 无需自己实现解析与去重逻辑。" data-en="A shared capability to tell users what changed after an APP upgrade: records lastSeenVersion per app, reads and parses CHANGELOG.md in the APP root, and aggregates all version sections in between (complete even across multiple version jumps). APPs do not need to implement parsing or deduplication themselves.">APP 升级后告知用户“改了什么”的通用能力：按 APP 记录 <code>lastSeenVersion</code>，读取并解析 APP 根目录的 <code>CHANGELOG.md</code>，聚合期间所有版本段落（跨多版本升级也完整）。<strong>APP 无需自己实现解析与去重逻辑。</strong></p>
+                        <p><strong data-zh="存储位置" data-en="Storage Location">存储位置</strong>：<code>{userData}/Users/data/{appId}/store/whats-new.json</code></p>
+
+                        <h3>canbox.whatsNew.check(options)</h3>
+                        <p data-zh="判定是否需要展示“更新内容”，并返回待展示的版本段落。" data-en="Decides whether to show What's New and returns the version sections to display.">判定是否需要展示“更新内容”，并返回待展示的版本段落。</p>
+                        <ul>
+                            <li><strong data-zh="参数" data-en="Parameters">参数</strong> <code>object</code> options - <span data-zh="全部可选" data-en="All optional">全部可选</span>
+                                <ol>
+                                    <li><code>string</code> version - <span data-zh="当前 APP 版本，默认 app.getVersion()" data-en="Current APP version, defaults to app.getVersion()">当前 APP 版本，默认 <code>app.getVersion()</code></span></li>
+                                    <li><code>number</code> maxSections - <span data-zh="最多返回的版本段落数，默认 3" data-en="Max version sections to return, default 3">最多返回的版本段落数，默认 <code>3</code></span></li>
+                                    <li><code>string</code> changelog - <span data-zh="直接传入 changelog 文本，优先于 changelogPath" data-en="Changelog text passed directly, takes precedence over changelogPath">直接传入 changelog 文本，优先于 <code>changelogPath</code></span></li>
+                                    <li><code>string</code> changelogPath - <span data-zh="changelog 路径，默认 {appPath}/CHANGELOG.md" data-en="Changelog path, defaults to {appPath}/CHANGELOG.md">changelog 路径，默认 <code>{appPath}/CHANGELOG.md</code></span></li>
+                                </ol>
+                            </li>
+                            <li><strong data-zh="应答" data-en="Response">应答</strong> <code>object</code> - <span data-zh="包含 success、show、currentVersion、lastSeenVersion、sections（{version, date, body}[]）" data-en="Contains success, show, currentVersion, lastSeenVersion, sections ({version, date, body}[])">包含 <code>success</code>、<code>show</code>、<code>currentVersion</code>、<code>lastSeenVersion</code>、<code>sections</code>（<code>{ version, date, body }[]</code>）</span></li>
+                        </ul>
+                        <p><strong data-zh="判定规则" data-en="Rules">判定规则</strong>：</p>
+                        <ul>
+                            <li><span data-zh="首次运行（无记录）：只写入当前版本，返回 show=false，不打扰用户" data-en="First run (no record): only writes the current version, returns show=false, does not disturb the user">首次运行（无记录）：只写入当前版本，返回 <code>show=false</code>，不打扰用户</span></li>
+                            <li><span data-zh="版本相同：返回 show=false" data-en="Same version: returns show=false">版本相同：返回 <code>show=false</code></span></li>
+                            <li><span data-zh="版本降低：对齐到当前版本并返回 show=false，避免长期残留旧记录" data-en="Downgrade: aligns to the current version and returns show=false, avoiding stale records">版本降低：对齐到当前版本并返回 <code>show=false</code>，避免长期残留旧记录</span></li>
+                            <li><span data-zh="版本升高：返回 lastSeenVersion 之后的所有版本段落（最多 maxSections 个）" data-en="Upgrade: returns all version sections after lastSeenVersion (at most maxSections)">版本升高：返回 <code>lastSeenVersion</code> 之后的所有版本段落（最多 <code>maxSections</code> 个）</span></li>
+                        </ul>
+                        <p><strong data-zh="changelog 约定" data-en="Changelog Convention">changelog 约定</strong>：<span data-zh="条目格式为 ## [x.y.z] - YYYY-MM-DD（Keep a Changelog）；正文中文一行、英文一行成对书写，渲染时可自行按语言筛选。" data-en="Entries use the format ## [x.y.z] - YYYY-MM-DD (Keep a Changelog); body text is written as a Chinese line followed by an English line, and the renderer can filter by language.">条目格式为 <code>## [x.y.z] - YYYY-MM-DD</code>（Keep a Changelog）；正文中文一行、英文一行成对书写，渲染时可自行按语言筛选。</span></p>
+
+                        <h3>canbox.whatsNew.ack(version)</h3>
+                        <p data-zh="记录用户已读的版本，通常在用户关闭“更新内容”弹窗后调用。" data-en="Records the version the user has seen, usually called after the user closes the What's New dialog.">记录用户已读的版本，通常在用户关闭“更新内容”弹窗后调用。</p>
+                        <ul>
+                            <li><strong data-zh="参数" data-en="Parameters">参数</strong>
+                                <ol>
+                                    <li><code>string</code> version - <span data-zh="已读版本，默认 app.getVersion()" data-en="Seen version, defaults to app.getVersion()">已读版本，默认 <code>app.getVersion()</code></span></li>
+                                </ol>
+                            </li>
+                            <li><strong data-zh="应答" data-en="Response">应答</strong> <code>object</code> - <span data-zh="{ success }" data-en="{ success }">{ success }</span></li>
+                        </ul>
+
+                        <h3>canbox.whatsNew.getVersion()</h3>
+                        <p data-zh="获取 canbox-core 版本号，可用于判断 whatsNew 能力是否可用。" data-en="Get the canbox-core version, which can be used to check whether the whatsNew capability is available.">获取 canbox-core 版本号，可用于判断 whatsNew 能力是否可用。</p>
+                        <ul>
+                            <li><strong data-zh="应答" data-en="Response">应答</strong> <code>string</code> - <span data-zh="canbox-core 版本号" data-en="canbox-core version number">canbox-core 版本号</span></li>
+                        </ul>
+
+                        <p><strong data-zh="注意" data-en="Note">注意</strong>：<span data-zh="whatsNew 自 canbox-core 0.1.6 起提供。APP 若依赖此能力，应在 .canbox-app 中声明，由 manager 在启动前校验。" data-en="whatsNew is available since canbox-core 0.1.6. If an APP depends on it, declare it in .canbox-app so the manager can verify compatibility before launch.">whatsNew 自 canbox-core <code>0.1.6</code> 起提供。APP 若依赖此能力，应在 <code>.canbox-app</code> 中声明，由 manager 在启动前校验。</span></p>
                     </section>
 
                     <!-- 原生能力（APP 自有） -->
