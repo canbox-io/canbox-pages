@@ -5,7 +5,7 @@ import {
     getSourceLabel,
     formatSyncTime,
     formatUpdatedAt
-} from './catalog-loader.js';
+} from './catalog-loader.js?v=20261118a';
 
 let currentLang = localStorage.getItem('lang') === 'en' ? 'en' : 'zh';
 let currentCategory = 'all';

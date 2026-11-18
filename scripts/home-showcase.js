@@ -1,5 +1,5 @@
 // 首页热门应用：从 Catalog 拉取并按评分/更新排序，渲染前 6 个
-import { loadCatalog, getSourceLabel, formatSyncTime, formatUpdatedAt } from './catalog-loader.js';
+import { loadCatalog, getSourceLabel, formatSyncTime, formatUpdatedAt } from './catalog-loader.js?v=20261118a';
 import categoryMap from '../data/categories.js';
 
 const DEFAULT_LOGO = `data:image/svg+xml;base64,${btoa(`

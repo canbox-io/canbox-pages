@@ -7,6 +7,22 @@ const CATALOG_DATA_MODE = SITE_CONFIG.catalogDataMode === 'snapshot' ? 'snapshot
 const REMOTE_BASE = SITE_CONFIG.catalogBaseUrl || '';
 const REMOTE_TIMEOUT = 8000;
 
+// 多目录源：GitHub 官方 + Gitee 社区；未配置时退化为单源
+const REMOTE_SOURCES = (() => {
+    const configured = Array.isArray(SITE_CONFIG.catalogSources) ? SITE_CONFIG.catalogSources : [];
+    const normalized = configured
+        .filter(source => source && source.baseUrl)
+        .map((source, index) => ({
+            id: source.id || `source-${index + 1}`,
+            name: source.name || source.id || '',
+            baseUrl: String(source.baseUrl).replace(/\/$/, '')
+        }));
+    if (normalized.length > 0) return normalized;
+    return REMOTE_BASE
+        ? [{ id: 'default', name: '', baseUrl: REMOTE_BASE.replace(/\/$/, '') }]
+        : [];
+})();
+
 // 快照始终解析为站点同源绝对路径，避免不同页面相对路径错位
 const SNAPSHOT_BASE = (() => {
     const raw = SITE_CONFIG.catalogSnapshotPath || './data/catalog-snapshot';
@@ -51,14 +67,57 @@ async function readCatalog(baseUrl, timeout) {
     }
 }
 
-// 加载 index + 全部分片：优先远端，失败或为空时回退到同源快照
+// 加载 index + 全部分片：优先合并远端多源，失败或为空时回退到同源快照
 export async function loadCatalog() {
     if (CATALOG_DATA_MODE === 'remote') {
-        try {
-            const remote = await readCatalog(REMOTE_BASE, REMOTE_TIMEOUT);
-            if (remote.apps.length > 0) return remote;
-        } catch (err) {
-            console.warn('Remote catalog unavailable, falling back to snapshot:', err);
+        const results = await Promise.allSettled(
+            REMOTE_SOURCES.map(source => readCatalog(source.baseUrl, REMOTE_TIMEOUT))
+        );
+
+        const fulfilled = [];
+        results.forEach((result, index) => {
+            if (result.status === 'fulfilled') {
+                fulfilled.push({ source: REMOTE_SOURCES[index], ...result.value });
+            } else {
+                console.warn(`Remote catalog unavailable: ${REMOTE_SOURCES[index].baseUrl}`, result.reason);
+            }
+        });
+
+        if (fulfilled.length > 0) {
+            // 按 id 去重，避免同名 APP 在不同源重复出现
+            const seen = new Set();
+            const apps = [];
+            for (const item of fulfilled) {
+                for (const app of item.apps) {
+                    const key = app.id || app.repo;
+                    if (key && seen.has(key)) continue;
+                    if (key) seen.add(key);
+                    apps.push(app);
+                }
+            }
+
+            if (apps.length > 0) {
+                const primary = fulfilled.find(item => item.meta) || fulfilled[0];
+                const sourceNames = fulfilled
+                    .map(item => item.source.name || (item.meta && item.meta.sourceName))
+                    .filter(Boolean);
+
+                return {
+                    meta: {
+                        ...(primary.meta || {}),
+                        totalApps: apps.length,
+                        sourceName: sourceNames.length > 0
+                            ? sourceNames.join(' · ')
+                            : (primary.meta && primary.meta.sourceName),
+                        sources: fulfilled.map(item => ({
+                            id: item.source.id,
+                            name: item.source.name || (item.meta && item.meta.sourceName) || item.source.id,
+                            totalApps: item.apps.length
+                        }))
+                    },
+                    apps
+                };
+            }
         }
     }
 

@@ -121,6 +121,31 @@
     margin: 0 0 22px;
 }
 
+.register-identity[hidden] {
+    display: none;
+}
+
+.register-platform {
+    border: 0;
+    padding: 0;
+    margin: 0 0 22px;
+}
+
+.register-platform .register-label {
+    padding: 0;
+}
+
+.register-platform-options {
+    display: flex;
+    gap: 8px;
+}
+
+.register-platform-options .register-radio {
+    flex: 1;
+    margin-bottom: 0;
+    justify-content: center;
+}
+
 .register-identity .register-label {
     padding: 0;
 }

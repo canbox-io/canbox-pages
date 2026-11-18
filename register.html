@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" data-zh="Canbox APP 登记 - 填写仓库地址并生成 GitHub 登记单" data-en="Canbox App Registration - submit your repository as a GitHub issue" content="Canbox APP 登记 - 填写仓库地址并生成 GitHub 登记单">
+    <meta name="description" data-zh="Canbox APP 登记 - 填写 GitHub / Gitee 仓库地址并生成登记单" data-en="Canbox App Registration - submit a GitHub or Gitee repository as a registration issue" content="Canbox APP 登记 - 填写 GitHub / Gitee 仓库地址并生成登记单">
     <title data-zh="APP 登记 - Canbox" data-en="App Registration - Canbox">APP 登记 - Canbox</title>
     <link rel="icon" type="image/png" href="./images/logo_128x128.png">
     <link rel="stylesheet" href="./styles/main.css?v=20261104a">
-    <link rel="stylesheet" href="./styles/register.css?v=20261104b">
-    <script src="./scripts/site-config.js?v=20261104a"></script>
+    <link rel="stylesheet" href="./styles/register.css?v=20261118d">
+    <script src="./scripts/site-config.js?v=20261118a"></script>
 </head>
 <body>
     <!-- 导航 -->
@@ -39,7 +39,7 @@
             <div class="register-hero">
                 <span class="eyebrow">Canbox Catalog</span>
                 <h1 data-zh="登记你的 APP" data-en="Register your app">登记你的 APP</h1>
-                <p data-zh="填写仓库地址，页面会先检查仓库里的 .canbox-app 与 package.json，再生成一份已填好的 GitHub 登记单。提交后通常 1–2 分钟进入目录。" data-en="Enter your repository URL. The page checks .canbox-app and package.json first, then generates a pre-filled GitHub registration issue. It usually lands in the catalog within 1–2 minutes.">填写仓库地址，页面会先检查仓库里的 <code>.canbox-app</code> 与 <code>package.json</code>，再生成一份已填好的 GitHub 登记单。提交后通常 1–2 分钟进入目录。</p>
+                <p data-zh="填写 GitHub 或 Gitee 仓库地址，再生成一份已填好的登记单。GitHub 仓库会先检查 .canbox-app 与 package.json，提交后通常 1–2 分钟进入目录；Gitee 仓库需维护者审核后收录。" data-en="Enter a GitHub or Gitee repository URL to generate a pre-filled registration issue. GitHub repositories are pre-checked for .canbox-app and package.json and usually land in the catalog within 1–2 minutes; Gitee repositories require reviewer approval.">填写 GitHub 或 Gitee 仓库地址，再生成一份已填好的登记单。GitHub 仓库会先检查 <code>.canbox-app</code> 与 <code>package.json</code>，提交后通常 1–2 分钟进入目录；Gitee 仓库需维护者审核后收录。</p>
                 <div class="register-steps">
                     <span class="register-step"><b>1</b><span data-zh="填写仓库地址" data-en="Enter repository URL">填写仓库地址</span></span>
                     <span class="register-step"><b>2</b><span data-zh="自动检查内容" data-en="Automatic check">自动检查内容</span></span>
@@ -50,16 +50,31 @@
             <div class="register-layout">
                 <section class="register-card">
                     <form id="registerForm" novalidate>
+                        <fieldset class="register-field register-platform">
+                            <legend class="register-label" data-zh="仓库平台" data-en="Repository platform">仓库平台</legend>
+                            <div class="register-platform-options">
+                                <label class="register-radio">
+                                    <input type="radio" name="platform" value="github" checked>
+                                    <span>GitHub</span>
+                                </label>
+                                <label class="register-radio">
+                                    <input type="radio" name="platform" value="gitee">
+                                    <span>Gitee</span>
+                                </label>
+                            </div>
+                            <span class="register-hint" data-zh="GitHub 仓库需为 owner 或带 canbox-app topic；Gitee 仓库由维护者审核。" data-en="GitHub repositories must be owned by you or carry the canbox-app topic; Gitee repositories are approved by a maintainer.">GitHub 仓库需为 owner 或带 <code>canbox-app</code> topic；Gitee 仓库由维护者审核。</span>
+                        </fieldset>
+
                         <label class="register-field">
-                            <span class="register-label" data-zh="GitHub 仓库地址" data-en="GitHub repository URL">GitHub 仓库地址</span>
+                            <span class="register-label" data-zh="仓库地址（GitHub / Gitee）" data-en="Repository URL (GitHub / Gitee)">仓库地址（GitHub / Gitee）</span>
                             <input type="url" id="repoUrl" name="repoUrl" autocomplete="off" spellcheck="false"
-                                   data-placeholder-zh="https://github.com/owner/repo" data-placeholder-en="https://github.com/owner/repo"
+                                   data-placeholder-zh="https://github.com/owner/repo 或 https://gitee.com/owner/repo" data-placeholder-en="https://github.com/owner/repo or https://gitee.com/owner/repo"
                                    placeholder="https://github.com/owner/repo">
-                            <span class="register-hint" data-zh="仅支持 https://github.com/owner/repo 形式的公开仓库。" data-en="Only public repositories in the form https://github.com/owner/repo are supported.">仅支持 <code>https://github.com/owner/repo</code> 形式的公开仓库。</span>
+                            <span class="register-hint" data-zh="平台选择与地址需一致；地址格式不符时会提示切换平台。" data-en="The platform and URL must match; a mismatch prompts you to switch platforms.">平台选择与地址需一致；地址格式不符时会提示切换平台。</span>
                         </label>
 
-                        <fieldset class="register-field register-identity">
-                            <legend class="register-label" data-zh="身份声明" data-en="Identity claim">身份声明</legend>
+                        <fieldset class="register-field register-identity" id="identityField">
+                            <legend class="register-label" data-zh="身份声明（GitHub）" data-en="Identity claim (GitHub)">身份声明（GitHub）</legend>
                             <label class="register-radio">
                                 <input type="radio" name="identity" value="owner" checked>
                                 <span data-zh="我是该仓库的所有者" data-en="I own this repository">我是该仓库的所有者</span>
@@ -68,7 +83,7 @@
                                 <input type="radio" name="identity" value="topic">
                                 <span data-zh="仓库已添加 canbox-app topic" data-en="The repository already has the canbox-app topic">仓库已添加 <code>canbox-app</code> topic</span>
                             </label>
-                            <span class="register-hint" data-zh="组织仓库必须带 canbox-app topic；如果两者都不满足，登记会被拒绝。" data-en="Organization repositories must carry the canbox-app topic; if neither applies, registration is rejected.">组织仓库必须带 <code>canbox-app</code> topic；如果两者都不满足，登记会被拒绝。</span>
+                            <span class="register-hint" data-zh="仅 GitHub 仓库需要声明；组织仓库必须带 canbox-app topic。Gitee 仓库由维护者审核。" data-en="Applies to GitHub only; organization repositories must carry the canbox-app topic. Gitee repositories are reviewed by a maintainer.">仅 GitHub 仓库需要声明；组织仓库必须带 <code>canbox-app</code> topic。Gitee 仓库由维护者审核。</span>
                         </fieldset>
 
                         <label class="register-field">
@@ -91,17 +106,16 @@
                     <div class="register-side-block">
                         <h3 data-zh="准入条件" data-en="Requirements">准入条件</h3>
                         <ul>
-                            <li data-zh="公开的 GitHub 仓库，可匿名访问" data-en="A public GitHub repository, anonymously accessible">公开的 GitHub 仓库，可匿名访问</li>
+                            <li data-zh="公开的 GitHub / Gitee 仓库，可匿名访问" data-en="A public GitHub or Gitee repository, anonymously accessible">公开的 GitHub / Gitee 仓库，可匿名访问</li>
                             <li data-zh="根目录有合法的 .canbox-app 与 package.json" data-en="Valid .canbox-app and package.json at the root">根目录有合法的 <code>.canbox-app</code> 与 <code>package.json</code></li>
-                            <li data-zh="提交者是 owner，或仓库带 canbox-app topic" data-en="The submitter is the owner, or the repo carries the canbox-app topic">提交者是 owner，或仓库带 <code>canbox-app</code> topic</li>
-                            <li data-zh="仅支持 GitHub" data-en="GitHub only">仅支持 GitHub</li>
+                            <li data-zh="GitHub：提交者是 owner 或仓库带 canbox-app topic；Gitee：维护者审核" data-en="GitHub: submitter is the owner or the repo carries the canbox-app topic; Gitee: maintainer approval">GitHub：提交者是 owner 或仓库带 <code>canbox-app</code> topic；Gitee：维护者审核</li>
                         </ul>
                     </div>
                     <div class="register-side-block">
                         <h3 data-zh="时效" data-en="Timing">时效</h3>
                         <dl class="register-timing">
                             <dt data-zh="写入 catalog-data" data-en="Write to catalog-data">写入 catalog-data</dt>
-                            <dd data-zh="约 1–2 分钟" data-en="About 1–2 minutes">约 1–2 分钟</dd>
+                            <dd data-zh="GitHub 约 1–2 分钟；Gitee 审核后" data-en="GitHub: about 1–2 minutes; Gitee: after review">GitHub 约 1–2 分钟；Gitee 审核后</dd>
                             <dt data-zh="APP 中心可见" data-en="Visible in App Center">APP 中心可见</dt>
                             <dd data-zh="1–5 分钟" data-en="1–5 minutes">1–5 分钟</dd>
                             <dt data-zh="canbox-manager 可见" data-en="Visible in canbox-manager">canbox-manager 可见</dt>
@@ -128,6 +142,6 @@
     </footer>
 
     <script src="./scripts/docs.js?v=20261104a"></script>
-    <script src="./scripts/register-page.js?v=20261104b"></script>
+    <script src="./scripts/register-page.js?v=20261118c"></script>
 </body>
 </html>

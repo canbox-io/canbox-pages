@@ -2,11 +2,25 @@
 // 站点其余文件（HTML/JS）一律从 window.SITE_CONFIG 取值，不得内联平台硬编码。
 (function() {
     const ORG = 'canbox-io';
+    const CATALOG_BASE_URL = `https://raw.githubusercontent.com/${ORG}/canbox-catalog-data/main`;
 
     window.SITE_CONFIG = {
         platform: 'github',
         catalogDataMode: 'remote',
-        catalogBaseUrl: `https://raw.githubusercontent.com/${ORG}/canbox-catalog-data/main`,
+        catalogBaseUrl: CATALOG_BASE_URL,
+        // 多个目录源会合并展示；单源读取失败时自动跳过，不影响其他源
+        catalogSources: [
+            {
+                id: 'github-official',
+                name: 'GitHub 官方',
+                baseUrl: CATALOG_BASE_URL
+            },
+            {
+                id: 'gitee-community',
+                name: 'Gitee 社区',
+                baseUrl: `${CATALOG_BASE_URL}/sources/gitee`
+            }
+        ],
         catalogSnapshotPath: './data/catalog-snapshot',
         siteRoot: '/',
         external: {

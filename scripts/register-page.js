@@ -2,7 +2,18 @@
 
 (function () {
     const external = (window.SITE_CONFIG && window.SITE_CONFIG.external) || {};
-    const REPO_RE = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/i;
+    const REPO_PATTERNS = [
+        {
+            platform: 'github',
+            siteBase: 'https://github.com',
+            re: /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/i
+        },
+        {
+            platform: 'gitee',
+            siteBase: 'https://gitee.com',
+            re: /^https:\/\/gitee\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/i
+        }
+    ];
     const REQUIRED_PKG_FIELDS = ['name', 'version', 'main'];
     const APP_TYPES = ['native', 'web', 'pwa'];
 
@@ -11,6 +22,10 @@
     const noteInput = document.getElementById('note');
     const submitBtn = document.getElementById('submitBtn');
     const resultEl = document.getElementById('registerResult');
+    const identityField = document.getElementById('identityField');
+    const platformRadios = form
+        ? Array.from(form.querySelectorAll('input[name="platform"]'))
+        : [];
 
     let lastState = null;
 
@@ -40,12 +55,37 @@
     }
 
     function parseRepoUrl(value) {
-        const match = REPO_RE.exec(String(value || '').trim());
-        if (!match) return null;
-        const owner = match[1];
-        const repo = match[2];
-        if (!owner || !repo || owner === '.' || repo === '.') return null;
-        return { owner, repo, url: `https://github.com/${owner}/${repo}` };
+        const trimmed = String(value || '').trim();
+        for (const pattern of REPO_PATTERNS) {
+            const match = pattern.re.exec(trimmed);
+            if (!match) continue;
+            const owner = match[1];
+            const repo = match[2];
+            if (!owner || !repo || owner === '.' || repo === '.') continue;
+            return {
+                owner,
+                repo,
+                platform: pattern.platform,
+                siteBase: pattern.siteBase,
+                url: `${pattern.siteBase}/${owner}/${repo}`
+            };
+        }
+        return null;
+    }
+
+    function getSelectedPlatform() {
+        const checked = form ? form.querySelector('input[name="platform"]:checked') : null;
+        return checked ? checked.value : 'github';
+    }
+
+    function syncPlatformUI() {
+        const platform = getSelectedPlatform();
+        if (identityField) identityField.hidden = platform === 'gitee';
+        if (repoInput) {
+            repoInput.placeholder = platform === 'gitee'
+                ? 'https://gitee.com/owner/repo'
+                : 'https://github.com/owner/repo';
+        }
     }
 
     async function fetchRawJson(owner, repo, filename, signal) {
@@ -132,12 +172,28 @@
                 return t('native 类型必须填写 electron.range', 'Native apps require the electron.range field');
             case 'precheck-unavailable':
                 return t('预检请求失败或超时，未读取到仓库内容；可继续提交，登记流程会再次校验', 'Pre-check failed or timed out; you can still submit and the registration workflow validates again');
+            case 'gitee-review-required':
+                return t('Gitee 仓库首期采用人工审核，提交后需维护者确认，通过后自动写入目录', 'Gitee repositories require reviewer approval; once approved, the app is added to the catalog automatically');
             default:
                 return item.code;
         }
     }
 
-    async function preflight(owner, repo) {
+    async function preflight(parsed) {
+        // Gitee raw 无 CORS 头，浏览器无法可靠预检；直接进入人工审核流程
+        if (parsed.platform === 'gitee') {
+            return {
+                networkError: true,
+                reviewRequired: true,
+                errors: [],
+                warnings: [{ code: 'gitee-review-required' }],
+                pkg: null,
+                app: null
+            };
+        }
+
+        const owner = parsed.owner;
+        const repo = parsed.repo;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 8000);
 
@@ -198,16 +254,19 @@
         };
     }
 
-    function buildIssueUrl(owner, repo, identity, note) {
-        const title = `[登记] ${owner}/${repo}`;
-        const identityLine = identity === 'topic'
-            ? t('仓库已添加 canbox-app topic', 'Repository carries the canbox-app topic')
-            : t('我是仓库所有者', 'I am the repository owner');
+    function buildIssueUrl(parsed, identity, note) {
+        const title = `[登记] ${parsed.owner}/${parsed.repo}`;
+        const identityLine = parsed.platform === 'gitee'
+            ? t('Gitee 仓库申请（需维护者审核）', 'Gitee repository (reviewer approval required)')
+            : identity === 'topic'
+                ? t('仓库已添加 canbox-app topic', 'Repository carries the canbox-app topic')
+                : t('我是仓库所有者', 'I am the repository owner');
         const safeNote = String(note || '').replace(/\s+/g, ' ').trim();
 
         const lines = [
-            `repo: https://github.com/${owner}/${repo}`,
+            `repo: ${parsed.url}`,
             '',
+            `- platform: ${parsed.platform}`,
             `- ${t('身份声明', 'Identity')}：${identityLine}`
         ];
         if (safeNote) {
@@ -233,10 +292,22 @@
         }
 
         if (state.kind === 'invalid') {
+            const host = state.platform === 'gitee' ? 'gitee.com' : 'github.com';
             resultEl.innerHTML = `
                 <div class="result-box is-error">
                     <p class="result-title">${escapeHtml(t('仓库地址不合法', 'Invalid repository URL'))}</p>
-                    <p class="result-list">${escapeHtml(t('请填写 https://github.com/owner/repo 形式的公开仓库地址。', 'Please enter a public repository URL in the form https://github.com/owner/repo.'))}</p>
+                    <p class="result-list">${escapeHtml(t(`请填写 https://${host}/owner/repo 形式的公开仓库地址。`, `Please enter a public repository URL in the form https://${host}/owner/repo.`))}</p>
+                </div>`;
+            return;
+        }
+
+        if (state.kind === 'platform-mismatch') {
+            const expected = state.expected === 'gitee' ? 'Gitee' : 'GitHub';
+            const actual = state.actual === 'gitee' ? 'Gitee' : 'GitHub';
+            resultEl.innerHTML = `
+                <div class="result-box is-error">
+                    <p class="result-title">${escapeHtml(t('仓库地址与所选平台不一致', 'Repository URL does not match the selected platform'))}</p>
+                    <p class="result-list">${escapeHtml(t(`当前选择 ${expected}，但地址属于 ${actual}。请修改地址，或切换上方平台。`, `Selected ${expected}, but the URL belongs to ${actual}. Update the URL or switch the platform above.`))}</p>
                 </div>`;
             return;
         }
@@ -256,11 +327,13 @@
             const cls = hasBlocking ? 'is-error' : (report.warnings.length > 0 ? 'is-warn' : 'is-ok');
             const title = hasBlocking
                 ? t('预检发现问题，仍可提交', 'Pre-check found issues; you can still submit')
-                : report.networkError
-                    ? t('无法预检，仍可提交', 'Pre-check unavailable; you can still submit')
-                    : report.warnings.length > 0
-                        ? t('预检通过，有提示', 'Pre-check passed with notes')
-                        : t('预检通过', 'Pre-check passed');
+                : report.reviewRequired
+                    ? t('Gitee 仓库需维护者审核', 'Gitee repositories require reviewer approval')
+                    : report.networkError
+                        ? t('无法预检，仍可提交', 'Pre-check unavailable; you can still submit')
+                        : report.warnings.length > 0
+                            ? t('预检通过，有提示', 'Pre-check passed with notes')
+                            : t('预检通过', 'Pre-check passed');
 
             const items = [...report.errors, ...report.warnings];
             const listHtml = items.length
@@ -280,11 +353,13 @@
                 : '';
 
             const nextText = state.popupBlocked
-                ? t('浏览器拦截了新标签页。请点击下方链接打开 GitHub 登记页，确认正文无误后点击 Create issue 提交。', 'The browser blocked the new tab. Open the GitHub issue page with the link below, check the body, then click Create issue.')
-                : t('已在新标签页打开 GitHub 登记页。确认正文无误后，点击 Create issue 提交；提交后 1–2 分钟写入目录。', 'The GitHub issue page is open in a new tab. Check the body, then click Create issue; it lands in the catalog within 1–2 minutes.');
+                ? t('浏览器拦截了新标签页。请点击下方链接打开登记页，确认正文无误后点击 Create issue 提交。', 'The browser blocked the new tab. Open the issue page with the link below, check the body, then click Create issue.')
+                : report.reviewRequired
+                    ? t('已在新标签页打开登记页。确认正文无误后提交；Gitee 仓库需维护者在 Issue 中评论 /approve，审核通过后自动写入目录。', 'The issue page is open in a new tab. Submit it; a reviewer must comment /approve on the issue, after which the app is added automatically.')
+                    : t('已在新标签页打开 GitHub 登记页。确认正文无误后，点击 Create issue 提交；提交后 1–2 分钟写入目录。', 'The GitHub issue page is open in a new tab. Check the body, then click Create issue; it lands in the catalog within 1–2 minutes.');
 
             const linkText = state.popupBlocked
-                ? t('打开 GitHub 登记页', 'Open the GitHub issue page')
+                ? t('打开登记页', 'Open the issue page')
                 : t('没有自动打开？点这里', 'Did not open? Click here');
 
             resultEl.innerHTML = `
@@ -312,9 +387,16 @@
     async function handleSubmit(event) {
         event.preventDefault();
 
+        const platform = getSelectedPlatform();
         const parsed = parseRepoUrl(repoInput.value);
         if (!parsed) {
-            renderResult({ kind: 'invalid' });
+            renderResult({ kind: 'invalid', platform });
+            repoInput.focus();
+            return;
+        }
+
+        if (parsed.platform !== platform) {
+            renderResult({ kind: 'platform-mismatch', expected: platform, actual: parsed.platform });
             repoInput.focus();
             return;
         }
@@ -325,14 +407,14 @@
         renderResult({ kind: 'loading' });
 
         try {
-            const report = await preflight(parsed.owner, parsed.repo);
+            const report = await preflight(parsed);
 
             if (report.inaccessible) {
                 renderResult({ kind: 'inaccessible' });
                 return;
             }
 
-            const issueUrl = buildIssueUrl(parsed.owner, parsed.repo, identity, noteInput.value);
+            const issueUrl = buildIssueUrl(parsed, identity, noteInput.value);
             const opened = window.open(issueUrl, '_blank', 'noopener');
             if (opened) {
                 opened.opener = null;
@@ -355,15 +437,25 @@
 
     function init() {
         applyPlaceholders();
+        syncPlatformUI();
         initHeaderScroll();
 
         if (form) form.addEventListener('submit', handleSubmit);
+
+        platformRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                syncPlatformUI();
+                lastState = null;
+                if (resultEl) resultEl.innerHTML = '';
+            });
+        });
 
         document.querySelectorAll('.lang-switch a').forEach(link => {
             link.addEventListener('click', () => {
                 // 等 docs.js 完成语言切换后再重绘结果
                 setTimeout(() => {
                     applyPlaceholders();
+                    syncPlatformUI();
                     if (lastState) renderResult(lastState);
                 }, 0);
             });
