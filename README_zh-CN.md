@@ -73,7 +73,7 @@ npx serve
 1. 推送到 GitHub 仓库
 2. 在仓库设置中启用 GitHub Pages
 3. 选择默认分支（main/master）
-4. 访问 https://yourusername.github.io/canbox-pages/
+4. 访问 https://canbox-io.github.io/canbox-pages/
 
 ## 目录结构
 

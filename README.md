@@ -67,7 +67,7 @@ npx serve
 1. Push to GitHub repository
 2. Enable GitHub Pages in repository settings
 3. Select default branch (main/master)
-4. Visit https://yourusername.github.io/canbox-pages/
+4. Visit https://canbox-io.github.io/canbox-pages/
 
 ## Directory Structure
 
